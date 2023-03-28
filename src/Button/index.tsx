@@ -6,7 +6,7 @@ interface IProps {
 
 const Button: FC<IProps> = (props: IProps) => {
   const { children } = props;
-  return <div className="z-button">{children}</div>;
+  return <div data-testid="button" className="z-button">{children}</div>;
 };
 
 export default Button;
