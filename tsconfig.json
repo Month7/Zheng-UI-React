@@ -10,7 +10,8 @@
       "@@/*": [".dumi/tmp/*"],
       "zheng-ui-react": ["src"],
       "zheng-ui-react/*": ["src/*", "*"]
-    }
+    },
+    "outDir": "dist"
   },
-  "include": [".dumi/**/*", ".dumirc.ts", "src/**/*"]
+  "include": [".dumi/**/*", ".dumirc.ts", "src/**/*", "src/**/**/*"]
 }
