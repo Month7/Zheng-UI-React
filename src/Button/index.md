@@ -7,8 +7,6 @@ nav:
 
 Button 组件
 
-```jsx
-import { Button } from 'zheng-ui-react';
+## 基础使用
+<code src="./demo/basic.tsx"></code>
 
-export default () => <Button>Button</Button>;
-```
