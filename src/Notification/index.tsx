@@ -2,8 +2,14 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './index.less';
 import { createRoot } from 'react-dom/client';
-import { notificationHeight, notificationMarginTop } from './const';
+import { closeAnimationDuration, notificationHeight, notificationMarginTop } from './const';
 import closeIcon from '../assets/close.svg';
+import assignClassNames from 'classnames';
+
+enum AnimationNameEnum {
+  SlideIn = 'slidein',
+  SlideOut = 'slideout'
+}
 
 type Fn = (p?: any) => void;
 
@@ -37,8 +43,12 @@ interface NotificationProps {
   duration?: number;
 }
 
+const prefixCls = 'z-notifacation-wrapper'
+
 const Notification = (props: NotificationProps) => {
-  const { children, container, index = 0, onDelete, onClose, duration } = props;
+  const { children, container, index = 0, onDelete: onDeleteProp, onClose, duration } = props;
+  const [animationName, setAnimationName] = useState(AnimationNameEnum.SlideIn);
+  const classNames = useMemo(() => assignClassNames(`${prefixCls}-${animationName}`, prefixCls), [animationName]);
   const styles = useMemo(() => {
     const top = `${notificationMarginTop + index * (notificationMarginTop + notificationHeight) }px`;
     const height = `${notificationHeight}px`;
@@ -47,11 +57,18 @@ const Notification = (props: NotificationProps) => {
       height,
     }
   }, [index]);
+  const onDelete = useCallback(() => {
+    setAnimationName(AnimationNameEnum.SlideOut);
+    // todo 这样有多个定时器时有概率冲突，或考虑使用 window.animationend event
+    setTimeout(() => {
+      onDeleteProp?.(index);
+    }, closeAnimationDuration);
+  }, [onDeleteProp, index, setAnimationName]);
   useEffect(() => {
     // 延迟关闭
     if (duration) {
       setTimeout(() => {
-        onDelete?.(index);
+        onDelete?.();
       }, duration)
     }
     // 关闭回调
@@ -60,8 +77,8 @@ const Notification = (props: NotificationProps) => {
     }
   }, []);
   return createPortal((
-    <div className="z-notifacation-wrapper" style={styles}>
-      <img className="z-notifacation-wrapper-close" src={closeIcon} onClick={() => onDelete(index)} />
+    <div className={classNames} style={styles}>
+      <img className="z-notifacation-wrapper-close" src={closeIcon} onClick={() => onDelete()} />
       {children}
     </div>
   ), container);

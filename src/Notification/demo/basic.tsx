@@ -5,7 +5,7 @@ export default () => {
   return (
     <>
       <div onClick={() => notifacation.open({
-        duration: 3000,
+        duration: 0,
         onClose: () => {
           console.log('==== close callback ====');
         },

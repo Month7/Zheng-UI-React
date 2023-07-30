@@ -17,7 +17,7 @@
     pointer-events: auto;
     position: absolute;
     z-index: 2;
-    right: 20px;
+    // right: 20px;
     box-shadow: 0 4px 24px 0 rgba(0,65,102,.08);
     &-close {
       cursor: pointer;
@@ -25,5 +25,37 @@
       right: 16px;
       top: 16px;
     }
+  }
+  &-wrapper-slidein {
+    animation-duration: 0.5s;
+    animation-name: slidein;
+    right: 20px;
+  }
+  &-wrapper-slideout {
+    animation-duration: 1s;
+    animation-name: slideout;
+    right: -100%;
+    
+  }
+}
+
+@keyframes slidein {
+  from {
+    right: -100%;
+  }
+
+  to {
+    right: 20px;
+  }
+}
+
+@keyframes slideout {
+  from {
+    right: 20px;
+  }
+
+  to {
+    right: -100%;
+    display: none;
   }
 }
