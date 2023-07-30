@@ -88,9 +88,10 @@ const Notification = (props: NotificationProps) => {
 interface NotificationManagerProps {
   container: Element;
   setNotify: (p?: Fn) => void;
+  setClose: (p?: Fn) => void;
 }
 const NotificationManager = (props: NotificationManagerProps) => {
-  const { container, setNotify } = props;
+  const { container, setNotify, setClose } = props;
   const [notifacations, setNotifacations] = useState<INotificationOptions[]>([]);
   const addNotify = useCallback((data: INotificationOptions) => {
     setNotifacations(preveData => [
@@ -108,7 +109,13 @@ const NotificationManager = (props: NotificationManagerProps) => {
   useEffect(() => {
     // init notify
     setNotify((data: INotificationOptions) => addNotify(data));
-  }, [setNotify]);
+    setClose((key: string) => {
+      const target = notifacations.findIndex(_ => _.key === key);
+      if (target !== -1) {
+        deleteNotify(target);
+      }
+    });
+  }, [setNotify, setClose, notifacations]);
   return (
     <>
      {notifacations.map((_, index) => (
@@ -119,18 +126,18 @@ const NotificationManager = (props: NotificationManagerProps) => {
 }
 
 let openNotification: ((p: INotificationOptions) => void) | null = null;
+let closeNotification: ((key?: string) => void) | null = null;
 
 const container = createContainer('id');
 const root = createRoot(container);
-root.render(<NotificationManager container={container} setNotify={(fn: any) => openNotification = fn} />)
+root.render(<NotificationManager container={container} setClose={((fn?: Fn) => {closeNotification = fn!})} setNotify={(fn?: Fn) => openNotification = fn!} />)
 
 export const notifacation = {
   open: (options: INotificationOptions) => openNotification?.({
     ...options,
   }),
   close: (key: string) => {
-    // todo 支持手动关闭
-    console.log('==== key ===', key);
+    closeNotification?.(key);
   },
 };
 
