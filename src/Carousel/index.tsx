@@ -7,7 +7,8 @@ import React, {
   forwardRef,
   useCallback,
   useState,
-  useEffect
+  useEffect,
+  useMemo
 } from 'react';
 import './index.less';
 // import styles from './index.less';
@@ -23,11 +24,22 @@ interface IProps {
 const StartPage = 0;
 /** 动画切换时间，单位 ms */
 const SpeedTime = 500;
-
+// TODO 完成支持懒加载轮播图
 const Carousel = forwardRef((props: IProps, ref) => {
   const { children, afterChange, className, height, width } = props;
   const childrenArr = Children.toArray(children);
   const [active, setActive] = useState(StartPage);
+  const childs: ReactNode[] = useMemo(() => {
+    if (!Array.isArray(childrenArr)) {
+      return childrenArr;
+    }
+    if (childrenArr.length <= 10) {
+      return childrenArr;
+    }
+    console.log('=== here ===', active);
+    return childrenArr.slice(active, active + 10)
+  }, [childrenArr, active]);
+  console.log('==== children ====', childs);
   const [isAnimating, setIsAnimating] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const goTo = useCallback(
@@ -108,15 +120,22 @@ const Carousel = forwardRef((props: IProps, ref) => {
     <div className={`carousel-wrapper ${className}`} style={{ height, width: `${width}px` }}>
       <div className="carousel-container" ref={containerRef}>
         <div className="carousel-item" style={{ left: `${(StartPage - 1) * width}px` }}>
-          {childrenArr?.[childrenArr?.length - 1]}
+          {childs?.[childs?.length - 1]}
         </div>
-        {Children.map(children, (child, index) => (
+        {childs.map((_, index) => {
+          return (
+            <div key={index} className="carousel-item" style={{ left: `${index * width}px` }}>
+              {_}
+            </div>
+          )
+        }) as unknown as any}
+        {/* {Children.map(children, (child, index) => (
           <div className="carousel-item" style={{ left: `${index * width}px` }}>
             {child}
           </div>
-        ))}
-        <div className="carousel-item" style={{ left: `${childrenArr?.length * width}px` }}>
-          {childrenArr?.[0]}
+        ))} */}
+        <div className="carousel-item" style={{ left: `${childs?.length * width}px` }}>
+          {childs?.[0]}
         </div>
       </div>
     </div>
