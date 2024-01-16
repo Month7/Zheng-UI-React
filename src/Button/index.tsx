@@ -16,12 +16,13 @@ interface IProps {
   children?: React.ReactNode;
   htmlType?: ButtonHTMLType;
   size?: SizeTypes;
+  onClick?: (p?: any) => any;
 }
 
 const Button: FC<IProps> = (props: IProps) => {
-  const { children, type = 'default', htmlType = 'button', size = 'md' } = props;
+  const { children, type = 'default', htmlType = 'button', size = 'md', onClick } = props;
   const classes = useMemo(() => classNames(prefixCls, `${prefixCls}-type-${type}`, `${prefixCls}-size-${size}`), [type, size])
-  return <button type={htmlType} data-testid="button" className={classes}>{children}</button>;
+  return <button onClick={onClick} type={htmlType} data-testid="button" className={classes}>{children}</button>;
 };
 
 export default Button;
