@@ -1,5 +1,5 @@
 import React from 'react';
-import { notifacation, Button } from 'zheng-ui-react';
+import { notification, Button } from 'zheng-ui-react';
 
 export default () => {
   return (
@@ -8,7 +8,7 @@ export default () => {
       <Button
         type='primary'
         onClick={
-          () => notifacation.open({
+          () => notification.open({
             onClose: () => {
               console.log('==== close callback ====');
             },
@@ -26,7 +26,7 @@ export default () => {
       <Button
         type='primary'
         onClick={
-          () => notifacation.open({
+          () => notification.open({
             duration: 0,
             onClose: () => {
               console.log('==== close callback ====');

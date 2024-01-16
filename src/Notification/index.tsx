@@ -22,14 +22,14 @@ type INotificationOptions = {
 }
 
 const createContainer = (id: string) => {
-  const targetId = `z-notifacation-${id}`
+  const targetId = `z-notification-${id}`
   let div = document.querySelector(`#${targetId}`);
   if (div) {
     return div;
   }
   div = document.createElement('div');
   div.setAttribute('id', targetId);
-  div.setAttribute('class', 'z-notifacation');
+  div.setAttribute('class', 'z-notification');
   document.body.appendChild(div);
   return div;
 }
@@ -43,7 +43,7 @@ interface NotificationProps {
   duration?: number;
 }
 
-const prefixCls = 'z-notifacation-wrapper'
+const prefixCls = 'z-notification-wrapper'
 
 const Notification = (props: NotificationProps) => {
   const { children, container, index = 0, onDelete: onDeleteProp, onClose, duration = DEFAULT_DURATION } = props;
@@ -78,7 +78,7 @@ const Notification = (props: NotificationProps) => {
   }, []);
   return createPortal((
     <div className={classNames} style={styles}>
-      <img className="z-notifacation-wrapper-close" src={closeIcon} onClick={() => onDelete()} />
+      <img className="z-notification-wrapper-close" src={closeIcon} onClick={() => onDelete()} />
       {children}
     </div>
   ), container);
@@ -132,7 +132,7 @@ const container = createContainer('id');
 const root = createRoot(container);
 root.render(<NotificationManager container={container} setClose={((fn?: Fn) => {closeNotification = fn!})} setNotify={(fn?: Fn) => openNotification = fn!} />)
 
-export const notifacation = {
+export const notification = {
   open: (options: INotificationOptions) => openNotification?.({
     ...options,
   }),
