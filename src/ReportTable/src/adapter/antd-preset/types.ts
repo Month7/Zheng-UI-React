@@ -23,7 +23,7 @@ export type ReportTableProps = {
   queries?: Queries;
   columns?: TableColumnProps<any>[];
   getData: (p?: QueryData) => Promise<TableData>;
-  defaultData?: QueryData;
+  defaultQuery?: QueryData;
 } & TableProps;
 
 /** ReportTable 控制器 */
@@ -36,4 +36,5 @@ export type Manager = {
   refresh: () => void;
   /** 重置 query */
   reset: () => void;
+  getDefaultQuery: () => QueryData;
 }

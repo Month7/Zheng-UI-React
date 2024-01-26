@@ -23,7 +23,7 @@ export const QueriesComponent = memo((props: {
   }, [form, manager]);
   return (
     <Form
-      initialValues={manager.getQuery()}
+      initialValues={manager.getDefaultQuery()}
       form={form}
       name="query"
       onValuesChange={(_, v) => manager.setQuery(v)}

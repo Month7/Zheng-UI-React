@@ -4,8 +4,8 @@ import { useCallback, useMemo, useRef, useState } from "react"
 import { QueryData } from "../adapter/antd-preset/types";
 
 /** 获取 query 实例 */
-export const useQuery = (defaultData: QueryData) => {
-  const [queryData, setQueryInfo] = useState<QueryData>(defaultData);
+export const useQuery = (defaultQuery: QueryData) => {
+  const [queryData, setQueryInfo] = useState<QueryData>(defaultQuery);
   const queryDataRef = useRef<QueryData>(queryData);
   const saveQuery = useCallback((newQuery: QueryData) => {
     queryDataRef.current = {
@@ -25,8 +25,9 @@ export const useQuery = (defaultData: QueryData) => {
   }, [setQueryInfo, saveQuery]);
   const getQuery = useCallback(() => queryDataRef.current, [queryDataRef]);
   const resetQuery = useCallback(() => {
-    queryDataRef.current = defaultData;
-  }, [defaultData]);
+    queryDataRef.current = defaultQuery;
+    setQueryInfo(defaultQuery);
+  }, [defaultQuery]);
   const queryInstance = useMemo(() => ({
     /** 更新 queryData 刷新组件 */
     setQuery,

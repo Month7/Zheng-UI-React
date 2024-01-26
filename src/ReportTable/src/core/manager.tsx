@@ -5,14 +5,14 @@ import { useService } from "./service";
 
 type createManagerOptions = {
   getData: ReportTableProps['getData']
-  defaultData: QueryData;
+  defaultQuery: QueryData;
 }
 
 /** 创建 manager 实例 */
 export const useCreateManager = (options: createManagerOptions) => {
-  const { getData, defaultData } = options;
-  const [queryInstance] = useQuery(defaultData);
-  const { getTableData, tableData, loading: tableLoading } = useService({ getData, defaultData });
+  const { getData, defaultQuery } = options;
+  const [queryInstance] = useQuery(defaultQuery);
+  const { getTableData, tableData, loading: tableLoading } = useService({ getData, defaultQuery });
   const manager = useMemo<Manager>(() => {
     return {
       setQuery: (p: QueryData) => queryInstance.saveQuery(p),
@@ -26,8 +26,11 @@ export const useCreateManager = (options: createManagerOptions) => {
       },
       reset: () => {
         queryInstance.resetQuery();
-      }
+        const newQuery = queryInstance.getQuery();
+        getTableData(newQuery);
+      },
+      getDefaultQuery: () => defaultQuery,
     }
-  }, [queryInstance, getTableData]);
+  }, [queryInstance, getTableData, defaultQuery]);
   return { manager, tableData, tableLoading };
 }

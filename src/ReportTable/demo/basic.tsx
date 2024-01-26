@@ -1,54 +1,45 @@
 import React, { useCallback, useState } from 'react';
 import { useReportTable, Button } from 'zheng-ui-react';
-import { delay } from './util';
+import { getDataSource } from './util';
 import { Queries } from '../src/adapter/antd-preset/types';
 import { Input } from 'antd';
 
-const dataSource = [
-  {
-    key: '1',
-    name: '胡彦斌',
-    age: 32,
-    address: '西湖区湖底公园1号',
-  },
-  {
-    key: '2',
-    name: '胡彦祖',
-    age: 42,
-    address: '西湖区湖底公园1号',
-  },
-];
-
-const dataSource2 = [
-  {
-    key: '1',
-    name: '改变了',
-    age: 32,
-    address: '西湖区湖底公园1号',
-  },
-  {
-    key: '2',
-    name: '改变了',
-    age: 42,
-    address: '西湖区湖底公园1号',
-  },
-];
-
 const columns = [
   {
-    title: '姓名',
-    dataIndex: 'name',
+    key: 'id',
+    width: 100,
+    title: 'ID',
+    dataIndex: 'id',
+  },
+  {
     key: 'name',
+    width: 100,
+    title: 'Name',
+    dataIndex: 'name',
   },
   {
-    title: '年龄',
+    key: 'book',
+    width: 400,
+    title: 'Related book',
+    dataIndex: 'article',
+  },
+  {
+    key: 'serial',
+    width: 100,
+    title: 'Crypto',
+    dataIndex: 'code',
+  },
+  {
+    key: 'years',
+    width: 100,
+    title: 'Age',
     dataIndex: 'age',
-    key: 'age',
   },
   {
-    title: '住址',
-    dataIndex: 'address',
-    key: 'address',
+    key: 'gender',
+    width: 100,
+    title: 'Gender',
+    dataIndex: 'gender',
   },
 ];
 
@@ -68,21 +59,15 @@ const queries: Queries = [
 export default () => {
   const [currentQuery, setCurrentQuery] = useState<Record<string, any>>({});
   const getData = useCallback(async (query: any) => {
-    console.log('getData run', query);
-    await delay(1000);
-    const list = Math.random() > 0.5 ? dataSource : dataSource2;
-    return {
-      list,
-      totalCount: list.length
-    }
+    return getDataSource(query);
   }, []);
   const [manager, Table] = useReportTable({
     queries,
     getData,
     columns,
-    defaultData: {
-      name: 'defaultName'
-    }
+    // defaultQuery: {
+    //   name: 'Alice'
+    // }
   });
 
   const getQuery = () => {
