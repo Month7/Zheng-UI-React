@@ -2,16 +2,21 @@ import React, { useMemo } from 'react';
 import { Manager, ReportTableProps } from './types';
 import { useCreateManager } from '../../core/manager';
 import { TableComponent } from './components/Table';
-import { cloneDeep } from 'lodash';
+import { getDefaultQuery } from '../../core/utils/getDefaultQuery';
+import { ManagerContext } from '../../core';
 
 export const useReportTable = (props: ReportTableProps): [Manager, JSX.Element] => {
   const { getData, defaultQuery = {} } = props;
-  const { manager, tableData, tableLoading } = useCreateManager({
+  const { manager, tableData, tableLoading, totalCount } = useCreateManager({
     getData,
-    defaultQuery: cloneDeep(defaultQuery)
+    defaultQuery: getDefaultQuery(defaultQuery)
   });
   const ReportTable = useMemo(() => {
-    return <TableComponent {...props} manager={manager} tableData={tableData} tableLoading={tableLoading} />
-  }, [manager, props, tableData, tableLoading]);
+    return (
+      <ManagerContext.Provider value={manager}>
+        <TableComponent {...props} totalCount={totalCount} tableData={tableData} tableLoading={tableLoading} />
+      </ManagerContext.Provider>
+    )
+  }, [manager, props, tableData, tableLoading, totalCount]);
   return [manager as Manager, ReportTable];
 };

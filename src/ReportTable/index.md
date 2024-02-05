@@ -1,4 +1,4 @@
-# ReportTable 组件
+# ReportTable
 
 ## 基础使用
 <code src="./demo/basic.tsx"></code>

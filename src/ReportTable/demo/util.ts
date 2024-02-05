@@ -95,8 +95,25 @@ const mockData1 = [
   },
 ]
 
+const getRandomNumber = (min: number, max: number) => {
+  return Math.floor(Math.random() * (max - min)) + 1;
+}
+
+const extendArray = (originalArr: any[]) => {
+  const res = [];
+  for (let i = 0; i < 100; i++) {
+    const index = getRandomNumber(0, originalArr.length);
+    res.push({
+      ...originalArr[index - 1],
+      id: i,
+      key: i
+    });
+  }
+  return res;
+}
+
 export const getDataSource = async (query: QueryData) => {
-  const { id, code, name } = query;
+  const { id, code, name, page = 1, pageSize = 10 } = query;
   let target = mockData1;
   if (id) {
     target = mockData1.filter(_ => _.id === id);
@@ -109,7 +126,7 @@ export const getDataSource = async (query: QueryData) => {
   }
   await delay(1000);
   return {
-    list: target,
-    totalCount: target.length
+    list: extendArray(target).slice((page - 1) * pageSize, page * pageSize),
+    totalCount: 100
   }
 }

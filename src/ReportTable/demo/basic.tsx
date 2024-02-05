@@ -59,6 +59,7 @@ const queries: Queries = [
 export default () => {
   const [currentQuery, setCurrentQuery] = useState<Record<string, any>>({});
   const getData = useCallback(async (query: any) => {
+    console.log('run getData', query);
     return getDataSource(query);
   }, []);
   const [manager, Table] = useReportTable({
@@ -80,12 +81,9 @@ export default () => {
       <div>
         当前 query
       </div>
-      {Object.keys(currentQuery).map(_ => (
-        <>
-          <div>key: {_}</div>
-          <div>value: {currentQuery[_]}</div>
-        </>
-      ))}
+      <pre>
+      {JSON.stringify(currentQuery, null, 4)}
+      </pre>
     </>
   )
 }

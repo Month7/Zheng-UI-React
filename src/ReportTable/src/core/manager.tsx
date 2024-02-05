@@ -12,7 +12,7 @@ type createManagerOptions = {
 export const useCreateManager = (options: createManagerOptions) => {
   const { getData, defaultQuery } = options;
   const [queryInstance] = useQuery(defaultQuery);
-  const { getTableData, tableData, loading: tableLoading } = useService({ getData, defaultQuery });
+  const { getTableData, tableData, loading: tableLoading, totalCount } = useService({ getData, defaultQuery });
   const manager = useMemo<Manager>(() => {
     return {
       setQuery: (p: QueryData) => queryInstance.saveQuery(p),
@@ -32,5 +32,5 @@ export const useCreateManager = (options: createManagerOptions) => {
       getDefaultQuery: () => defaultQuery,
     }
   }, [queryInstance, getTableData, defaultQuery]);
-  return { manager, tableData, tableLoading };
+  return { manager, tableData, tableLoading, totalCount };
 }
