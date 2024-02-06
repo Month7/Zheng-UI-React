@@ -20,7 +20,8 @@ export type TableData = {
 }
 /** 列表操作区配置 */
 export type TableAction = {
-  name: string;
+  /** 返回 null 不渲染 */
+  name: string | ((row: any, rowInfo: any) => string | null);
   /**
    * @param row
    * @returns boolean 是否刷新列表
@@ -34,6 +35,8 @@ export type ReportTableProps = {
   getData: (p?: QueryData) => Promise<TableData>;
   defaultQuery?: QueryData;
   actions?: TableAction[];
+  /** action 列 props */
+  actionColumnProps?: TableColumnProps<any>;
 } & TableProps;
 /** 内部 Table 的 Props */
 export type InnerReportTableProps = ReportTableProps & {

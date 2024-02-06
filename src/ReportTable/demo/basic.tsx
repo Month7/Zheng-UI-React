@@ -57,7 +57,7 @@ const queries: Queries = [
 ];
 
 const actions: TableAction[] = [{
-  name: 'View',
+  name: '查看',
   onClick: async (row, rowInfo) => {
     console.log('onClick 回调',{
       row,
@@ -65,14 +65,24 @@ const actions: TableAction[] = [{
     })
   },
 }, {
-  name: 'Edit',
+  name: () => '编辑',
   onClick: async (row, rowInfo) => {
     console.log('onClick 回调',{
       row,
       rowInfo
     })
   },
-}];
+},
+{
+  name: () => '操作记录',
+  onClick: async (row, rowInfo) => {
+    console.log('onClick 回调',{
+      row,
+      rowInfo
+    })
+  },
+}
+];
 
 export default () => {
   const [currentQuery, setCurrentQuery] = useState<Record<string, any>>({});
@@ -84,7 +94,7 @@ export default () => {
     queries,
     getData,
     columns,
-    actions
+    actions,
     // defaultQuery: {
     //   name: 'Alice'
     // }

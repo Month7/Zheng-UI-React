@@ -14,13 +14,15 @@ export const TableComponent = memo((props: InnerReportTableProps) => {
     tableLoading,
     totalCount,
     actions,
+    actionColumnProps,
     ...extraProps
   } = props;
   const manager = useManagerContext();
   const [columns] = useColumns({
     _columns,
     actions,
-    manager
+    manager,
+    actionColumnProps
   })
   const {
     paginationManager
