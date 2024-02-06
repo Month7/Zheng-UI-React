@@ -3,10 +3,25 @@ import { Table, TablePaginationConfig } from 'antd';
 import { QueriesComponent } from './Queries';
 // todo 配置路径别名
 import { usePagination, DEFAULT_PAGE, useManagerContext } from '../../../core';
+import { InnerReportTableProps } from '../types';
+import { useColumns } from '../useColumns';
 
-export const TableComponent = memo((props: any) => {
-  const { columns, queries, tableData, tableLoading, totalCount, ...extraProps } = props;
+export const TableComponent = memo((props: InnerReportTableProps) => {
+  const { 
+    columns: _columns,
+    queries,
+    tableData,
+    tableLoading,
+    totalCount,
+    actions,
+    ...extraProps
+  } = props;
   const manager = useManagerContext();
+  const [columns] = useColumns({
+    _columns,
+    actions,
+    manager
+  })
   const {
     paginationManager
   } = usePagination(manager);

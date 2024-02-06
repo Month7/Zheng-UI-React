@@ -6,7 +6,7 @@ import { getDefaultQuery } from '../../core/utils/getDefaultQuery';
 import { ManagerContext } from '../../core';
 
 export const useReportTable = (props: ReportTableProps): [Manager, JSX.Element] => {
-  const { getData, defaultQuery = {} } = props;
+  const { getData, defaultQuery = {}, actions } = props;
   const { manager, tableData, tableLoading, totalCount } = useCreateManager({
     getData,
     defaultQuery: getDefaultQuery(defaultQuery)
@@ -14,9 +14,15 @@ export const useReportTable = (props: ReportTableProps): [Manager, JSX.Element] 
   const ReportTable = useMemo(() => {
     return (
       <ManagerContext.Provider value={manager}>
-        <TableComponent {...props} totalCount={totalCount} tableData={tableData} tableLoading={tableLoading} />
+        <TableComponent
+          {...props}
+          totalCount={totalCount}
+          tableData={tableData}
+          tableLoading={tableLoading}
+          actions={actions}
+        />
       </ManagerContext.Provider>
     )
-  }, [manager, props, tableData, tableLoading, totalCount]);
+  }, [manager, props, tableData, tableLoading, totalCount, actions]);
   return [manager as Manager, ReportTable];
 };

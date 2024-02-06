@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { useReportTable, Button } from 'zheng-ui-react';
 import { getDataSource } from './util';
-import { Queries } from '../src/adapter/antd-preset/types';
+import { Queries, TableAction } from '../src/adapter/antd-preset/types';
 import { Input } from 'antd';
 
 const columns = [
@@ -56,6 +56,24 @@ const queries: Queries = [
   }
 ];
 
+const actions: TableAction[] = [{
+  name: 'View',
+  onClick: async (row, rowInfo) => {
+    console.log('onClick 回调',{
+      row,
+      rowInfo
+    })
+  },
+}, {
+  name: 'Edit',
+  onClick: async (row, rowInfo) => {
+    console.log('onClick 回调',{
+      row,
+      rowInfo
+    })
+  },
+}];
+
 export default () => {
   const [currentQuery, setCurrentQuery] = useState<Record<string, any>>({});
   const getData = useCallback(async (query: any) => {
@@ -66,6 +84,7 @@ export default () => {
     queries,
     getData,
     columns,
+    actions
     // defaultQuery: {
     //   name: 'Alice'
     // }

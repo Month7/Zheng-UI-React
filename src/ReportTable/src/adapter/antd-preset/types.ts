@@ -18,13 +18,29 @@ export type TableData = {
   list: any[];
   totalCount: number;
 }
-
+/** 列表操作区配置 */
+export type TableAction = {
+  name: string;
+  /**
+   * @param row
+   * @returns boolean 是否刷新列表
+   */
+  onClick: (row: any, rowInfo: any) => Promise<boolean | void>;
+}
+// 暴露给外部的
 export type ReportTableProps = {
   queries?: Queries;
   columns?: TableColumnProps<any>[];
   getData: (p?: QueryData) => Promise<TableData>;
   defaultQuery?: QueryData;
+  actions?: TableAction[];
 } & TableProps;
+/** 内部 Table 的 Props */
+export type InnerReportTableProps = ReportTableProps & {
+  tableData: any[];
+  tableLoading: boolean;
+  totalCount: number;
+}
 
 /** ReportTable 控制器 */
 export type Manager = {
