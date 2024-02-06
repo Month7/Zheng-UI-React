@@ -5,11 +5,11 @@ export const ManagerContext = createContext<Manager>({
   setQuery: () => {},
   getQuery: () => ({
     list: [],
-    totalCount: 0
+    totalCount: 0,
   }),
   refresh: () => {},
   reset: () => {},
-  getDefaultQuery: () => ({})
+  getDefaultQuery: () => ({}),
 });
 
 export const useManagerContext = () => useContext(ManagerContext);

@@ -1,13 +1,13 @@
-import React, { memo, useCallback } from "react";
-import { Button, Form } from "antd";
-import { Manager, Queries } from "../types";
-import { useForm } from "antd/es/form/Form";
+import { Button, Form } from 'antd';
+import { useForm } from 'antd/es/form/Form';
+import React, { memo, useCallback } from 'react';
+import { Manager, Queries } from '../types';
 
 /** 查询区组件 */
-export const QueriesComponent = memo((props: {
-  queries: Queries,
-  manager: Manager,
-}) => {
+export const QueriesComponent = memo<{
+  queries: Queries;
+  manager: Manager;
+}>((props) => {
   const { queries, manager } = props;
   const [form] = useForm();
   const onSubmit = useCallback(() => {
@@ -28,15 +28,21 @@ export const QueriesComponent = memo((props: {
       name="query"
       onValuesChange={(_, v) => manager.setQuery(v)}
     >
-      {queries.map(query => (
+      {queries.map((query) => (
         <Form.Item key={query.field} label={query.label} name={query.field}>
           {query.component}
         </Form.Item>
       ))}
       <Form.Item>
-        <Button type="primary" style={{ marginRight: '20px' }} onClick={onSubmit}>查询</Button>
+        <Button
+          type="primary"
+          style={{ marginRight: '20px' }}
+          onClick={onSubmit}
+        >
+          查询
+        </Button>
         <Button onClick={onReset}>重置</Button>
       </Form.Item>
     </Form>
-  )
+  );
 });

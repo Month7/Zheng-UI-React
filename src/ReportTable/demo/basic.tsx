@@ -1,8 +1,12 @@
-import React, { useCallback, useState } from 'react';
-import { useReportTable, Button } from 'zheng-ui-react';
-import { getDataSource } from './util';
-import { Queries, TableAction } from '../src/adapter/antd-preset/types';
 import { Input } from 'antd';
+import React, { useCallback, useState } from 'react';
+import { Button, useReportTable } from 'zheng-ui-react';
+import {
+  GlobalAction,
+  Queries,
+  TableAction,
+} from '../adapter/antd-preset/types';
+import { getDataSource } from './util';
 
 const columns = [
   {
@@ -47,41 +51,62 @@ const queries: Queries = [
   {
     label: '姓名',
     component: <Input />,
-    field: 'name'
+    field: 'name',
   },
   {
     label: 'ID',
     component: <Input />,
-    field: 'id'
-  }
+    field: 'id',
+  },
 ];
 
-const actions: TableAction[] = [{
-  name: '查看',
-  onClick: async (row, rowInfo) => {
-    console.log('onClick 回调',{
-      row,
-      rowInfo
-    })
+const actions: TableAction[] = [
+  {
+    name: '查看',
+    onClick: async (row, rowInfo) => {
+      console.log('onClick 回调', {
+        row,
+        rowInfo,
+      });
+    },
   },
-}, {
-  name: () => '编辑',
-  onClick: async (row, rowInfo) => {
-    console.log('onClick 回调',{
-      row,
-      rowInfo
-    })
+  {
+    name: () => '编辑',
+    onClick: async (row, rowInfo) => {
+      console.log('onClick 回调', {
+        row,
+        rowInfo,
+      });
+    },
   },
-},
-{
-  name: () => '操作记录',
-  onClick: async (row, rowInfo) => {
-    console.log('onClick 回调',{
-      row,
-      rowInfo
-    })
+  {
+    name: () => '操作记录',
+    onClick: async (row, rowInfo) => {
+      console.log('onClick 回调', {
+        row,
+        rowInfo,
+      });
+    },
   },
-}
+];
+
+const globalActions: GlobalAction[] = [
+  {
+    component: (data) => <div>列表项数量 {data.totalCount}</div>,
+    position: 'left',
+  },
+  {
+    component: (
+      <Button
+        type="primary"
+        onClick={() => {
+          console.log('新增');
+        }}
+      >
+        + 新增
+      </Button>
+    ),
+  },
 ];
 
 export default () => {
@@ -95,6 +120,7 @@ export default () => {
     getData,
     columns,
     actions,
+    globalActions,
     // defaultQuery: {
     //   name: 'Alice'
     // }
@@ -107,12 +133,8 @@ export default () => {
     <>
       {Table}
       <Button onClick={() => getQuery()}>获取Query</Button>
-      <div>
-        当前 query
-      </div>
-      <pre>
-      {JSON.stringify(currentQuery, null, 4)}
-      </pre>
+      <div>当前 query</div>
+      <pre>{JSON.stringify(currentQuery, null, 4)}</pre>
     </>
-  )
-}
+  );
+};

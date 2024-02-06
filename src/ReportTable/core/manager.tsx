@@ -1,18 +1,27 @@
-import { useMemo } from "react"
-import { useQuery } from "./query";
-import { Manager, QueryData, ReportTableProps } from "../adapter/antd-preset/types";
-import { useService } from "./service";
+import { useMemo } from 'react';
+import {
+  Manager,
+  QueryData,
+  ReportTableProps,
+} from '../adapter/antd-preset/types';
+import { useQuery } from './query';
+import { useService } from './service';
 
 type createManagerOptions = {
-  getData: ReportTableProps['getData']
+  getData: ReportTableProps['getData'];
   defaultQuery: QueryData;
-}
+};
 
 /** 创建 manager 实例 */
 export const useCreateManager = (options: createManagerOptions) => {
   const { getData, defaultQuery } = options;
   const [queryInstance] = useQuery(defaultQuery);
-  const { getTableData, tableData, loading: tableLoading, totalCount } = useService({ getData, defaultQuery });
+  const {
+    getTableData,
+    tableData,
+    loading: tableLoading,
+    totalCount,
+  } = useService({ getData, defaultQuery });
   const manager = useMemo<Manager>(() => {
     return {
       setQuery: (p: QueryData) => queryInstance.saveQuery(p),
@@ -30,7 +39,7 @@ export const useCreateManager = (options: createManagerOptions) => {
         getTableData(newQuery);
       },
       getDefaultQuery: () => defaultQuery,
-    }
+    };
   }, [queryInstance, getTableData, defaultQuery]);
   return { manager, tableData, tableLoading, totalCount };
-}
+};

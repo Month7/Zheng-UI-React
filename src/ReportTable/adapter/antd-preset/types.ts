@@ -1,23 +1,24 @@
 import { TableColumnProps, TableProps } from 'antd';
+import { ReactNode } from 'react';
 
 export type QueryItem = {
   defaultValue?: any | (() => any);
   field: string;
   label: React.ReactNode;
   props?: any;
-  // todo 后续支持
+  // todo 内置组件后续支持
   component: any;
-}
+};
 
 /** 查询区组件设置 */
-export type Queries = QueryItem[]
+export type Queries = QueryItem[];
 
 export type QueryData = Record<string, any>;
 
 export type TableData = {
   list: any[];
   totalCount: number;
-}
+};
 /** 列表操作区配置 */
 export type TableAction = {
   /** 返回 null 不渲染 */
@@ -27,23 +28,41 @@ export type TableAction = {
    * @returns boolean 是否刷新列表
    */
   onClick: (row: any, rowInfo: any) => Promise<boolean | void>;
+};
+
+export interface GlobalAction {
+  /** 自定义渲染 */
+  component?: ((data: TableData) => React.ReactElement) | ReactNode;
+  /** 位置，默认为 right */
+  position?: 'left' | 'right';
+  // todo 内置组件后续支持
+  /** 内置组件类型 */
+  type?: any;
+  // todo 支持这里
+  /** 内置组件 props */
+  props?: Record<string, any>;
 }
+
 // 暴露给外部的
 export type ReportTableProps = {
   queries?: Queries;
   columns?: TableColumnProps<any>[];
+  /** 获取数据方法 */
   getData: (p?: QueryData) => Promise<TableData>;
   defaultQuery?: QueryData;
   actions?: TableAction[];
   /** action 列 props */
   actionColumnProps?: TableColumnProps<any>;
+  /** 列表全局操作区 */
+  globalActions?: GlobalAction[];
 } & TableProps;
 /** 内部 Table 的 Props */
 export type InnerReportTableProps = ReportTableProps & {
   tableData: any[];
   tableLoading: boolean;
   totalCount: number;
-}
+  globalActionElement: JSX.Element;
+};
 
 /** ReportTable 控制器 */
 export type Manager = {
@@ -56,4 +75,4 @@ export type Manager = {
   /** 重置 query */
   reset: () => void;
   getDefaultQuery: () => QueryData;
-}
+};

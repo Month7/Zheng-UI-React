@@ -1,10 +1,11 @@
-import { QueryData } from "../src/adapter/antd-preset/types";
+import { QueryData } from '../adapter/antd-preset/types';
 
-export const delay = (time: number) => new Promise((resolve) => {
-  setTimeout(() => {
-    resolve(undefined);
-  }, time);
-})
+export const delay = (time: number) =>
+  new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(undefined);
+    }, time);
+  });
 
 const mockData1 = [
   {
@@ -93,11 +94,11 @@ const mockData1 = [
     gender: 'boy',
     article: "Alice and Bob: A History Of The World's Most Famous Couple",
   },
-]
+];
 
 const getRandomNumber = (min: number, max: number) => {
   return Math.floor(Math.random() * (max - min)) + 1;
-}
+};
 
 const extendArray = (originalArr: any[]) => {
   const res = [];
@@ -106,27 +107,27 @@ const extendArray = (originalArr: any[]) => {
     res.push({
       ...originalArr[index - 1],
       id: i,
-      key: i
+      key: i,
     });
   }
   return res;
-}
+};
 
 export const getDataSource = async (query: QueryData) => {
   const { id, code, name, page = 1, pageSize = 10 } = query;
   let target = mockData1;
   if (id) {
-    target = mockData1.filter(_ => _.id === id);
+    target = mockData1.filter((_) => _.id === id);
   }
   if (code) {
-    target = mockData1.filter(_ => _.code === code);
+    target = mockData1.filter((_) => _.code === code);
   }
   if (name) {
-    target = mockData1.filter(_ => _.name === name);
+    target = mockData1.filter((_) => _.name === name);
   }
   await delay(1000);
   return {
     list: extendArray(target).slice((page - 1) * pageSize, page * pageSize),
-    totalCount: 100
-  }
-}
+    totalCount: 100,
+  };
+};
