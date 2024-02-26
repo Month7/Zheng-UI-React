@@ -73,7 +73,8 @@
     "react-dom": "^18.0.0",
     "react-test-renderer": "^18.2.0",
     "stylelint": "^14.9.1",
-    "ts-jest": "^29.0.5"
+    "ts-jest": "^29.0.5",
+    "@types/lodash": "4.14.202"
   },
   "peerDependencies": {
     "react": ">=16.9.0",
@@ -86,6 +87,9 @@
     "2587423053@qq.com"
   ],
   "dependencies": {
-    "classnames": "^2.3.2"
+    "dayjs": "1.11.10",
+    "antd": "5.13.1",
+    "classnames": "^2.3.2",
+    "lodash": "4.17.21"
   }
 }

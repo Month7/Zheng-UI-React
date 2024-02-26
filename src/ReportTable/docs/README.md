@@ -1,0 +1,34 @@
+# ReportTable 组件技术方案
+
+## 概览
+
+Todo...
+
+## ReportTable 数据流向
+
+![ReportTable 数据流向](./assets/image.png)
+
+## 流程图
+
+Todo...
+
+## 代码结构
+
+```
+|- src
+  |- adapter                         # 组件库适配层
+    |- antd-preset                   # antd 版 ReportTable
+      |- components
+        |- GlobalActions.tsx         # 全局操作区
+        |- Queries.tsx               # 查询区
+        |- Table.tsx
+      |- types.ts                    # 暴露给外部的类型
+      |- useReportTable.tsx          # 功能入口，也是暴露给外部使用的入口
+  |- core                            # 核心逻辑，与组件无关
+    |- manager.tsx                   # Table 控制器逻辑
+    |- pagination.tsx                # Table 分页器逻辑
+    |- query.tsx                     # 查询区逻辑
+    |- service.tsx                   # 数据层逻辑，管理 tableData
+```
+
+Todo...
