@@ -78,6 +78,11 @@ export class Fetch {
       return resp;
     } catch (error) {
       this.runPluginHandler('onError');
+      this.setState({
+        loading: false,
+        error,
+      });
+      // throw error;
     } finally {
       if (this.count === currentCount) {
         this.runPluginHandler('onFinally');

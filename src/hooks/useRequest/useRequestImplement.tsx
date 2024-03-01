@@ -29,5 +29,6 @@ export const useRequestImplement = (
     loading: fetchInstance.state.loading,
     data: fetchInstance.state.data,
     cancel: fetchInstance.cancel.bind(fetchInstance),
+    error: fetchInstance.state.error,
   };
 };
