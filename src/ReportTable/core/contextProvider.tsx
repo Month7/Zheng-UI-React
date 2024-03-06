@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import { Manager } from '../adapter/antd-preset/types';
+import { Manager, StatusEnum } from '../adapter/antd-preset/types';
 
 export const ManagerContext = createContext<Manager>({
   setQuery: () => {},
@@ -10,6 +10,7 @@ export const ManagerContext = createContext<Manager>({
   refresh: () => {},
   reset: () => {},
   getDefaultQuery: () => ({}),
+  status: StatusEnum.Initial,
 });
 
 export const useManagerContext = () => useContext(ManagerContext);
