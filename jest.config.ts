@@ -8,6 +8,8 @@ const config: Config = {
   transform: {
     '^.+\\.ts?$': 'ts-jest',
     '\\.[jt]sx?$': 'babel-jest',
+    '.+\\.(css|styl|less|sass|scss|png|jpg|ttf|woff|woff2)$':
+      'jest-transform-stub',
   },
   // globals: {
   //   "ts-jest": {
