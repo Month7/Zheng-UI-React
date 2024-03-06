@@ -55,6 +55,8 @@ export type ReportTableProps = {
   actionColumnProps?: TableColumnProps<any>;
   /** 列表全局操作区 */
   globalActions?: GlobalAction[];
+  /** query 变化回调函数 */
+  onQueryValuesChange?: (v: any) => void;
 } & TableProps;
 /** 内部 Table 的 Props */
 export type InnerReportTableProps = ReportTableProps & {
@@ -63,6 +65,13 @@ export type InnerReportTableProps = ReportTableProps & {
   totalCount: number;
   globalActionElement: JSX.Element;
 };
+
+export enum StatusEnum {
+  Initial = 'initial',
+  Loading = 'loading',
+  Resolved = 'resolve',
+  Error = 'error',
+}
 
 /** ReportTable 控制器 */
 export type Manager = {
@@ -75,4 +84,6 @@ export type Manager = {
   /** 重置 query */
   reset: () => void;
   getDefaultQuery: () => QueryData;
+  /** 状态 */
+  status: StatusEnum;
 };

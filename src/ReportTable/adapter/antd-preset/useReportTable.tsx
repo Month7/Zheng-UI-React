@@ -9,10 +9,17 @@ import { useGlobalActions } from './useGlobalActions';
 export const useReportTable = (
   props: ReportTableProps,
 ): [Manager, JSX.Element] => {
-  const { getData, defaultQuery = {}, actions, globalActions } = props;
+  const {
+    getData,
+    defaultQuery = {},
+    actions,
+    globalActions,
+    onQueryValuesChange,
+  } = props;
   const { manager, tableData, tableLoading, totalCount } = useCreateManager({
     getData,
     defaultQuery: getDefaultQuery(defaultQuery),
+    onQueryValuesChange,
   });
   const [globalActionElement] = useGlobalActions(globalActions || [], {
     list: tableData,

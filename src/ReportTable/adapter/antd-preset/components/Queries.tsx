@@ -26,7 +26,9 @@ export const QueriesComponent = memo<{
       initialValues={manager.getDefaultQuery()}
       form={form}
       name="query"
-      onValuesChange={(_, v) => manager.setQuery(v)}
+      onValuesChange={(_, v) => {
+        manager.setQuery(v);
+      }}
     >
       {queries.map((query) => (
         <Form.Item key={query.field} label={query.label} name={query.field}>

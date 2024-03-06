@@ -1,4 +1,4 @@
-import { Input } from 'antd';
+import { Input, InputNumber } from 'antd';
 import React, { useCallback, useState } from 'react';
 import { Button, useReportTable } from 'zheng-ui-react';
 import {
@@ -54,9 +54,19 @@ const queries: Queries = [
     field: 'name',
   },
   {
+    label: '年龄',
+    component: <InputNumber min={0} />,
+    field: 'age',
+  },
+  {
     label: 'ID',
     component: <Input />,
     field: 'id',
+  },
+  {
+    label: '性别',
+    component: <Input />,
+    field: 'gender',
   },
 ];
 
@@ -131,6 +141,7 @@ export default () => {
   };
   return (
     <>
+      <div>当前 status: {manager.status}</div>
       {Table}
       <Button onClick={() => getQuery()}>获取Query</Button>
       <div>当前 query</div>
