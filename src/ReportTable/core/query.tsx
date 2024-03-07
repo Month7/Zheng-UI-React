@@ -1,17 +1,24 @@
 // 管理 queryState
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { QueryData } from '../adapter/antd-preset/types';
+import { QueryData, ReportTableProps } from '../adapter/antd-preset/types';
 
 /** 获取 query 实例 */
-export const useQuery = (defaultQuery: QueryData) => {
+export const useQuery = (
+  defaultQuery: QueryData,
+  onQueryValuesChange?: ReportTableProps['onQueryValuesChange'],
+) => {
   const [queryData, setQueryInfo] = useState<QueryData>(defaultQuery);
   const queryDataRef = useRef<QueryData>(queryData);
-  const saveQuery = useCallback((newQuery: QueryData) => {
-    queryDataRef.current = {
-      ...queryDataRef.current,
-      ...newQuery,
-    };
-  }, []);
+  const saveQuery = useCallback(
+    (newQuery: QueryData) => {
+      queryDataRef.current = {
+        ...queryDataRef.current,
+        ...newQuery,
+      };
+      onQueryValuesChange?.(queryDataRef.current);
+    },
+    [onQueryValuesChange],
+  );
   /** 更新 queryData 刷新组件 */
   const setQuery = useCallback(
     (newQuery: QueryData) => {

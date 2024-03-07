@@ -114,7 +114,7 @@ const extendArray = (originalArr: any[]) => {
 };
 
 export const getDataSource = async (query: QueryData) => {
-  const { id, code, name, page = 1, pageSize = 10 } = query;
+  const { id, code, name, gender, page = 1, pageSize = 10 } = query;
   let target = mockData1;
   if (id) {
     target = mockData1.filter((_) => _.id === id);
@@ -124,6 +124,9 @@ export const getDataSource = async (query: QueryData) => {
   }
   if (name) {
     target = mockData1.filter((_) => _.name === name);
+  }
+  if (gender) {
+    target = mockData1.filter((_) => _.gender === gender);
   }
   await delay(1000);
   return {

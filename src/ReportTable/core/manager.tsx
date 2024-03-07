@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import {
   Manager,
   QueryData,
   ReportTableProps,
+  StatusEnum,
 } from '../adapter/antd-preset/types';
 import { useQuery } from './query';
 import { useService } from './service';
@@ -10,12 +11,31 @@ import { useService } from './service';
 type createManagerOptions = {
   getData: ReportTableProps['getData'];
   defaultQuery: QueryData;
+  onQueryValuesChange?: ReportTableProps['onQueryValuesChange'];
 };
 
 /** 创建 manager 实例 */
 export const useCreateManager = (options: createManagerOptions) => {
-  const { getData, defaultQuery } = options;
-  const [queryInstance] = useQuery(defaultQuery);
+  const { getData: _getData, defaultQuery, onQueryValuesChange } = options;
+  const [status, setStatus] = useState(StatusEnum.Initial);
+  const [queryInstance] = useQuery(defaultQuery, onQueryValuesChange);
+  const getData = useCallback(
+    async (query?: QueryData) => {
+      try {
+        setStatus(StatusEnum.Loading);
+        const resp = await _getData(query);
+        setStatus(StatusEnum.Resolved);
+        return resp;
+      } catch (error) {
+        setStatus(StatusEnum.Error);
+        return {
+          list: [],
+          totalCount: 0,
+        };
+      }
+    },
+    [_getData],
+  );
   const {
     getTableData,
     tableData,
@@ -39,7 +59,8 @@ export const useCreateManager = (options: createManagerOptions) => {
         getTableData(newQuery);
       },
       getDefaultQuery: () => defaultQuery,
+      status,
     };
-  }, [queryInstance, getTableData, defaultQuery]);
+  }, [queryInstance, getTableData, defaultQuery, status]);
   return { manager, tableData, tableLoading, totalCount };
 };
