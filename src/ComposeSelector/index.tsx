@@ -5,7 +5,13 @@ import { DEFAULT_WIDTH } from './const';
 import { ComposeSelectorProps, ComposeSelectorValue } from './types';
 
 const ComposeSelector = memo((props: ComposeSelectorProps) => {
-  const { components, value: outerValue, width, selectProps } = props;
+  const {
+    components,
+    value: outerValue,
+    width,
+    selectProps,
+    onValueChange,
+  } = props;
   const [value, setValue] = useState<ComposeSelectorValue>();
   // Adjust the state while rendering 最佳实践 参考
   // https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
@@ -13,14 +19,19 @@ const ComposeSelector = memo((props: ComposeSelectorProps) => {
   if (outerValue && !isEqual(outerValue, value)) {
     setValue(outerValue);
   }
-  const onValueChangeX = useCallback((newValue: ComposeSelectorValue) => {
-    setValue((oldValue) => {
-      return {
-        ...oldValue,
+  const onValueChangeX = useCallback(
+    (newValue: ComposeSelectorValue) => {
+      setValue({
+        ...value,
         ...newValue,
-      };
-    });
-  }, []);
+      });
+      onValueChange?.({
+        ...value,
+        ...newValue,
+      });
+    },
+    [onValueChange, value],
+  );
   const CurrentComponent = useMemo(() => {
     const target = components.find((item) => item.type === value?.type);
     if (target) {

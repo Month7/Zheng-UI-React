@@ -1,6 +1,7 @@
-import { Input } from 'antd';
-import React from 'react';
+import { Input, Radio } from 'antd';
+import React, { useState } from 'react';
 import { ComposeSelector } from 'zheng-ui-react';
+import { ComposeSelectorValue } from '../types';
 import Cascader from './Casader';
 import Selector from './Selector';
 import Selector2 from './Selector2';
@@ -36,5 +37,30 @@ const components = [
 ];
 
 export default () => {
-  return <ComposeSelector components={components} />;
+  const [value, setValue] = useState<ComposeSelectorValue>({
+    type: ComponentType.CascaderComponent,
+  });
+  return (
+    <>
+      <div style={{ marginBottom: '20px' }}>
+        <Radio.Group
+          onChange={(e) => setValue({ type: e.target.value })}
+          value={value?.type}
+        >
+          {components.map((_) => {
+            return (
+              <Radio key={_.type} value={_.type}>
+                {_.label}
+              </Radio>
+            );
+          })}
+        </Radio.Group>
+      </div>
+      <ComposeSelector
+        components={components}
+        value={value}
+        onValueChange={setValue}
+      />
+    </>
+  );
 };
