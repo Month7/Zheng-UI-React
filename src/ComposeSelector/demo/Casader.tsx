@@ -51,6 +51,7 @@ const App: React.FC = () => (
   <Cascader
     defaultValue={['zhejiang', 'hangzhou', 'xihu']}
     options={options}
+    // @ts-ignore
     onChange={onChange}
   />
 );

@@ -37,7 +37,9 @@ const ComposeSelector = memo((props: ComposeSelectorProps) => {
           label: _.label,
         }))}
         value={value?.type}
-        onChange={(v) => onValueChangeX({ type: v })}
+        onChange={(v) =>
+          onValueChangeX({ type: v as ComposeSelectorValue['type'] })
+        }
         {...selectProps}
       />
       <CurrentComponent
