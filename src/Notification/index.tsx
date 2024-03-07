@@ -1,14 +1,19 @@
+import assignClassNames from 'classnames';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import './index.less';
 import { createRoot } from 'react-dom/client';
-import { CLOSE_ANIMATION_DURATION, DEFAULT_DURATION, NOTIFICATION_HEIGHT, NOTIFICATION_MARGIN_TOP } from './const';
 import closeIcon from '../assets/close.svg';
-import assignClassNames from 'classnames';
+import {
+  CLOSE_ANIMATION_DURATION,
+  DEFAULT_DURATION,
+  NOTIFICATION_HEIGHT,
+  NOTIFICATION_MARGIN_TOP,
+} from './const';
+import './index.less';
 
 enum AnimationNameEnum {
   SlideIn = 'slidein',
-  SlideOut = 'slideout'
+  SlideOut = 'slideout',
 }
 
 type Fn = (p?: any) => void;
@@ -19,10 +24,10 @@ type INotificationOptions = {
   onClose?: () => void;
   description: React.ReactNode;
   key: string;
-}
+};
 
 const createContainer = (id: string) => {
-  const targetId = `z-notification-${id}`
+  const targetId = `z-notification-${id}`;
   let div = document.querySelector(`#${targetId}`);
   if (div) {
     return div;
@@ -32,7 +37,7 @@ const createContainer = (id: string) => {
   div.setAttribute('class', 'z-notification');
   document.body.appendChild(div);
   return div;
-}
+};
 
 interface NotificationProps {
   children: React.ReactNode;
@@ -43,19 +48,32 @@ interface NotificationProps {
   duration?: number;
 }
 
-const prefixCls = 'z-notification-wrapper'
+const prefixCls = 'z-notification-wrapper';
 
 const Notification = (props: NotificationProps) => {
-  const { children, container, index = 0, onDelete: onDeleteProp, onClose, duration = DEFAULT_DURATION } = props;
+  const {
+    children,
+    container,
+    index = 0,
+    onDelete: onDeleteProp,
+    onClose,
+    duration = DEFAULT_DURATION,
+  } = props;
   const [animationName, setAnimationName] = useState(AnimationNameEnum.SlideIn);
-  const classNames = useMemo(() => assignClassNames(`${prefixCls}-${animationName}`, prefixCls), [animationName]);
+  const classNames = useMemo(
+    () => assignClassNames(`${prefixCls}-${animationName}`, prefixCls),
+    [animationName],
+  );
   const styles = useMemo(() => {
-    const top = `${NOTIFICATION_MARGIN_TOP + index * (NOTIFICATION_MARGIN_TOP + NOTIFICATION_HEIGHT) }px`;
+    const top = `${
+      NOTIFICATION_MARGIN_TOP +
+      index * (NOTIFICATION_MARGIN_TOP + NOTIFICATION_HEIGHT)
+    }px`;
     const height = `${NOTIFICATION_HEIGHT}px`;
     return {
       top,
       height,
-    }
+    };
   }, [index]);
   const onDelete = useCallback(() => {
     setAnimationName(AnimationNameEnum.SlideOut);
@@ -69,21 +87,25 @@ const Notification = (props: NotificationProps) => {
     if (duration) {
       setTimeout(() => {
         onDelete?.();
-      }, duration)
+      }, duration);
     }
     // 关闭回调
     return () => {
-      onClose?.()
-    }
+      onClose?.();
+    };
   }, []);
-  return createPortal((
+  return createPortal(
     <div className={classNames} style={styles}>
-      <img className="z-notification-wrapper-close" src={closeIcon} onClick={() => onDelete()} />
+      <img
+        className="z-notification-wrapper-close"
+        src={closeIcon}
+        onClick={() => onDelete()}
+      />
       {children}
-    </div>
-  ), container);
-}
-
+    </div>,
+    container,
+  );
+};
 
 interface NotificationManagerProps {
   container: Element;
@@ -92,15 +114,14 @@ interface NotificationManagerProps {
 }
 const NotificationManager = (props: NotificationManagerProps) => {
   const { container, setNotify, setClose } = props;
-  const [notifacations, setNotifacations] = useState<INotificationOptions[]>([]);
+  const [notifacations, setNotifacations] = useState<INotificationOptions[]>(
+    [],
+  );
   const addNotify = useCallback((data: INotificationOptions) => {
-    setNotifacations(preveData => [
-      ...preveData,
-      data,
-    ]);
+    setNotifacations((preveData) => [...preveData, data]);
   }, []);
   const deleteNotify = useCallback((idx: number) => {
-    setNotifacations(preveData => {
+    setNotifacations((preveData) => {
       const temp = [...preveData];
       temp.splice(idx, 1);
       return temp;
@@ -110,7 +131,7 @@ const NotificationManager = (props: NotificationManagerProps) => {
     // init notify
     setNotify((data: INotificationOptions) => addNotify(data));
     setClose((key: string) => {
-      const target = notifacations.findIndex(_ => _.key === key);
+      const target = notifacations.findIndex((_) => _.key === key);
       if (target !== -1) {
         deleteNotify(target);
       }
@@ -118,28 +139,50 @@ const NotificationManager = (props: NotificationManagerProps) => {
   }, [setNotify, setClose, notifacations]);
   return (
     <>
-     {notifacations.map((_, index) => (
-      <Notification index={index} key={_.key} duration={_.duration} onDelete={deleteNotify} onClose={_.onClose} container={container}>{_.description}</Notification>
-    ))}
+      {notifacations.map((_, index) => (
+        <Notification
+          index={index}
+          key={_.key}
+          duration={_.duration}
+          onDelete={deleteNotify}
+          onClose={_.onClose}
+          container={container}
+        >
+          {_.description}
+        </Notification>
+      ))}
     </>
-  )
-}
+  );
+};
 
 let openNotification: ((p: INotificationOptions) => void) | null = null;
 let closeNotification: ((key?: string) => void) | null = null;
 
-const container = createContainer('id');
-const root = createRoot(container);
-root.render(<NotificationManager container={container} setClose={((fn?: Fn) => {closeNotification = fn!})} setNotify={(fn?: Fn) => openNotification = fn!} />)
-
 export const notification = {
-  open: (options: INotificationOptions) => openNotification?.({
-    ...options,
-  }),
+  open: (options: INotificationOptions) => {
+    const target = document.querySelector('#z-notification-id');
+    if (!target) {
+      const container = createContainer('id');
+      const root = createRoot(container);
+      root.render(
+        <NotificationManager
+          container={container}
+          setClose={(fn?: Fn) => {
+            closeNotification = fn!;
+          }}
+          setNotify={(fn?: Fn) => (openNotification = fn!)}
+        />,
+      );
+    }
+    setTimeout(() => {
+      openNotification?.({
+        ...options,
+      });
+    }, 0);
+  },
   close: (key: string) => {
     closeNotification?.(key);
   },
 };
 
 export default Notification;
-
