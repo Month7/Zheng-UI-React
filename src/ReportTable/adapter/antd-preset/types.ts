@@ -7,7 +7,8 @@ export type QueryItem = {
   label: React.ReactNode;
   props?: any;
   // todo 内置组件后续支持
-  component: any;
+  /** 表单控件，支持 antd 表单控件或满足 antd 自定义表单控件约定的控件 */
+  component: ((value: any, onChange: any) => JSX.Element) | ReactNode;
 };
 
 /** 查询区组件设置 */
