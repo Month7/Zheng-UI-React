@@ -1,6 +1,7 @@
-import { Input, Radio } from 'antd';
+import { Radio } from 'antd';
 import React, { useState } from 'react';
 import { ComposeSelector } from 'zheng-ui-react';
+import { InputX } from 'zheng-ui-react/demo/InputX';
 import { ComposeSelectorValue } from '../types';
 import Cascader from './Casader';
 import Selector from './Selector';
@@ -22,7 +23,9 @@ const components = [
   {
     label: 'Input',
     type: ComponentType.InputComponent,
-    component: (p: any) => <Input {...p} />,
+    component: (p: any) => {
+      return <InputX {...p} />;
+    },
   },
   {
     label: 'Select',
@@ -39,6 +42,7 @@ const components = [
 export default () => {
   const [value, setValue] = useState<ComposeSelectorValue>({
     type: ComponentType.CascaderComponent,
+    value: undefined,
   });
   return (
     <>
@@ -59,7 +63,10 @@ export default () => {
       <ComposeSelector
         components={components}
         value={value}
-        onValueChange={setValue}
+        onValueChange={(v) => {
+          setValue(v);
+          console.log('v', v);
+        }}
       />
     </>
   );
