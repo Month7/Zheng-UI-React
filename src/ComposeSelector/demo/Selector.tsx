@@ -1,15 +1,10 @@
 import { Select } from 'antd';
 import React from 'react';
 
-const handleChange = (value: string) => {
-  console.log(`selected ${value}`);
-};
-
-const App: React.FC = () => (
+const App: React.FC = (props: any) => (
   <Select
-    defaultValue="lucy"
+    {...props}
     style={{ width: 120 }}
-    onChange={handleChange}
     options={[
       { value: 'jack', label: 'Jack' },
       { value: 'lucy', label: 'Lucy' },

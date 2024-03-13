@@ -11,6 +11,7 @@ const ComposeSelector = memo((props: ComposeSelectorProps) => {
     width,
     selectProps,
     onValueChange,
+    onChange,
   } = props;
   const [value, setValue] = useState<ComposeSelectorValue>();
   // Adjust the state while rendering 最佳实践 参考
@@ -21,16 +22,19 @@ const ComposeSelector = memo((props: ComposeSelectorProps) => {
   }
   const onValueChangeX = useCallback(
     (newValue: ComposeSelectorValue) => {
-      setValue({
+      const tempValue = {
         ...value,
         ...newValue,
-      });
-      onValueChange?.({
-        ...value,
-        ...newValue,
-      });
+      };
+      if (newValue.type !== undefined) {
+        // 切换 type 时，重置 value
+        tempValue.value = undefined;
+      }
+      setValue(tempValue);
+      onValueChange?.(tempValue);
+      onChange?.(tempValue);
     },
-    [onValueChange, value],
+    [onValueChange, value, onChange],
   );
   const CurrentComponent = useMemo(() => {
     const target = components.find((item) => item.type === value?.type);
@@ -38,7 +42,7 @@ const ComposeSelector = memo((props: ComposeSelectorProps) => {
       return target.component;
     }
     return () => null;
-  }, [components, value]);
+  }, [components, value?.type]);
   return (
     <Space.Compact>
       <Select

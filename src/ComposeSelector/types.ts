@@ -26,4 +26,5 @@ export interface ComposeSelectorProps {
   width?: string;
   selectProps?: Omit<ComponentProps<typeof Select>, 'value' | 'onChange'>;
   onValueChange?: (value: ComposeSelectorValue) => void;
+  onChange?: (value: ComposeSelectorValue) => void;
 }
