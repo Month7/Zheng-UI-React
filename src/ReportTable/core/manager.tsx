@@ -12,11 +12,17 @@ type createManagerOptions = {
   getData: ReportTableProps['getData'];
   defaultQuery: QueryData;
   onQueryValuesChange?: ReportTableProps['onQueryValuesChange'];
+  beforeRequest?: ReportTableProps['beforeRequest'];
 };
 
 /** 创建 manager 实例 */
 export const useCreateManager = (options: createManagerOptions) => {
-  const { getData: _getData, defaultQuery, onQueryValuesChange } = options;
+  const {
+    getData: _getData,
+    defaultQuery,
+    onQueryValuesChange,
+    beforeRequest,
+  } = options;
   const [status, setStatus] = useState(StatusEnum.Initial);
   const [queryInstance] = useQuery(defaultQuery, onQueryValuesChange);
   const getData = useCallback(
@@ -41,7 +47,7 @@ export const useCreateManager = (options: createManagerOptions) => {
     tableData,
     loading: tableLoading,
     totalCount,
-  } = useService({ getData, defaultQuery });
+  } = useService({ getData, defaultQuery, beforeRequest });
   const manager = useMemo<Manager>(() => {
     return {
       setQuery: (p: QueryData) => queryInstance.saveQuery(p),

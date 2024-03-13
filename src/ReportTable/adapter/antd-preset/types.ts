@@ -1,5 +1,6 @@
 import { TableColumnProps, TableProps } from 'antd';
 import { ReactNode } from 'react';
+import { LifeCycles } from '../../core/types';
 
 export type QueryItem = {
   defaultValue?: any | (() => any);
@@ -58,7 +59,8 @@ export type ReportTableProps = {
   globalActions?: GlobalAction[];
   /** query 变化回调函数 */
   onQueryValuesChange?: (v: any) => void;
-} & TableProps;
+} & TableProps &
+  LifeCycles;
 /** 内部 Table 的 Props */
 export type InnerReportTableProps = ReportTableProps & {
   tableData: any[];

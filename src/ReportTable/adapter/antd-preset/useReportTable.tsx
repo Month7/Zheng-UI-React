@@ -15,11 +15,13 @@ export const useReportTable = (
     actions,
     globalActions,
     onQueryValuesChange,
+    beforeRequest,
   } = props;
   const { manager, tableData, tableLoading, totalCount } = useCreateManager({
     getData,
     defaultQuery: getDefaultQuery(defaultQuery),
     onQueryValuesChange,
+    beforeRequest,
   });
   const [globalActionElement] = useGlobalActions(globalActions || [], {
     list: tableData,

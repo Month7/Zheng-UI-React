@@ -170,6 +170,9 @@ export default () => {
     columns,
     actions,
     globalActions,
+    beforeRequest: () => {
+      console.log('beforeRequest');
+    },
     // defaultQuery: {
     //   name: 'Alice'
     // }
