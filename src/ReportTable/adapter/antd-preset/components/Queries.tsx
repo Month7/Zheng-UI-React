@@ -9,6 +9,7 @@ export const QueriesComponent = memo<{
   queries: Queries;
   manager: Manager;
 }>((props) => {
+  // todo 调整 manager 传入的方式，减少 re-render 次数
   const { queries, manager } = props;
   const [form] = useForm();
   const onSubmit = useCallback(() => {

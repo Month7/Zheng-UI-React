@@ -14,7 +14,7 @@ export const useService = (options: createServiceOptions) => {
   const [loading, setLoading] = useState(false);
   const { getData, defaultQuery, beforeRequest } = options;
   const getTableData = useCallback(
-    async (query: any) => {
+    async (query: QueryData) => {
       const prevent = beforeRequest?.();
       if (prevent) {
         return;

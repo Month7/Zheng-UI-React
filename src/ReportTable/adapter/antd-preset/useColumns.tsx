@@ -9,20 +9,23 @@ export const useColumns = ({
   actions,
   manager,
   actionColumnProps = {},
+  beforeActionCallBack,
+  context = {},
 }: {
   _columns: ReportTableProps['columns'];
   actions: ReportTableProps['actions'];
   manager: Manager;
   actionColumnProps?: ReportTableProps['actionColumnProps'];
-}) => {
+} & Pick<ReportTableProps, 'beforeActionCallBack' | 'context'>) => {
   const clickHandler = useCallback(
     async (onClick: TableAction['onClick'], row: any, rowInfo: any) => {
+      beforeActionCallBack?.(row, rowInfo, context);
       const needRefresh = await onClick(row, rowInfo);
       if (needRefresh) {
         manager.refresh();
       }
     },
-    [manager],
+    [manager, beforeActionCallBack, context],
   );
   const getActionName = useCallback(
     (name: TableAction['name'], row: any, rowInfo: any) => {

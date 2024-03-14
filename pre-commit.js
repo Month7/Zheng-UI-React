@@ -81,6 +81,7 @@ function scaner(fileList = [], words = []) {
       }
     }
   }
+  console.info('无敏感字段，可以提交');
 }
 
 // 敏感关键字

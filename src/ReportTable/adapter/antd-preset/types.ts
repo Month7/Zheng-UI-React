@@ -59,6 +59,12 @@ export type ReportTableProps = {
   globalActions?: GlobalAction[];
   /** query 变化回调函数 */
   onQueryValuesChange?: (v: any) => void;
+  /** 异步创建全局共享上下文 */
+  createContext?: () => Promise<Record<string, any>>;
+  /** 全局共享上下文 */
+  context?: Record<string, any>;
+  /** 操作全局共享上下文 */
+  setContext?: (newContext: Record<string, any>) => void;
 } & TableProps &
   LifeCycles;
 /** 内部 Table 的 Props */

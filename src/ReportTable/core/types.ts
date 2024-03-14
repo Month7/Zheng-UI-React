@@ -1,3 +1,6 @@
+/** 组件全局共享上下文 */
+export type ReportContext = Record<string, any>;
+
 /** 生命周期 */
 export type LifeCycles = Partial<{
   /** 初始化完成 */
@@ -6,4 +9,9 @@ export type LifeCycles = Partial<{
    * @returns boolean 是否阻止请求
    */
   beforeRequest: () => boolean | void;
+  beforeActionCallBack: (
+    row: any,
+    rowInfo: any,
+    context: ReportContext,
+  ) => boolean;
 }>;

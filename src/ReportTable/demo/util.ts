@@ -113,8 +113,10 @@ const extendArray = (originalArr: any[]) => {
   return res;
 };
 
-export const getDataSource = async (query: QueryData) => {
-  const { id, code, name, gender, page = 1, pageSize = 10 } = query;
+export const DATA_SOURCE_TOTAL = 100;
+
+export const getDataSource = async (query?: QueryData) => {
+  const { id, code, name, gender, page = 1, pageSize = 10 } = query || {};
   let target = mockData1;
   if (id) {
     target = mockData1.filter((_) => _.id === id);
@@ -131,6 +133,6 @@ export const getDataSource = async (query: QueryData) => {
   await delay(1000);
   return {
     list: extendArray(target).slice((page - 1) * pageSize, page * pageSize),
-    totalCount: 100,
+    totalCount: DATA_SOURCE_TOTAL,
   };
 };
