@@ -10,13 +10,17 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v2
 
-      - name: Setup Node Version 12.x
+      - name: Setup Node Version 16.16.0
         uses: actions/setup-node@v2
         with:
-          node-version: 16
+          node-version: 16.16.0
 
-      - name: Install Dependencies
+      - name: Install pnpm
+        run: npm install pnpm -g
+
+      - name: Install  Dependencies
         run: pnpm install
 
       - name: Run test file
         run: pnpm run test
+        
