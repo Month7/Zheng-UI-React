@@ -1,7 +1,7 @@
 import { Button, Form } from 'antd';
 import { useForm } from 'antd/es/form/Form';
-import React, { memo, useCallback } from 'react';
-import { Manager, Queries } from '../types';
+import React, { memo, ReactNode, useCallback } from 'react';
+import { Manager, Queries, QueryItem } from '../types';
 import styles from './index.module.less';
 
 /** 查询区组件 */
@@ -9,6 +9,7 @@ export const QueriesComponent = memo<{
   queries: Queries;
   manager: Manager;
 }>((props) => {
+  // todo 调整 manager 传入的方式，减少 re-render 次数
   const { queries, manager } = props;
   const [form] = useForm();
   const onSubmit = useCallback(() => {
@@ -22,6 +23,33 @@ export const QueriesComponent = memo<{
     form.resetFields();
     manager.reset();
   }, [form, manager]);
+
+  const QueryComponent = (query: QueryItem) => {
+    const { component: Component } = query;
+    if (typeof Component === 'function') {
+      return (
+        <Form.Item
+          key={query.field}
+          label={query.label}
+          name={query.field}
+          className={styles['query-item']}
+        >
+          <Component />
+        </Form.Item>
+      );
+    }
+    return (
+      <Form.Item
+        className={styles['query-item']}
+        key={query.field}
+        label={query.label}
+        name={query.field}
+      >
+        {Component as ReactNode}
+      </Form.Item>
+    );
+  };
+
   return (
     <div className={styles['queries-container']}>
       <Form
@@ -34,9 +62,7 @@ export const QueriesComponent = memo<{
         layout="inline"
       >
         {queries.map((query) => (
-          <Form.Item key={query.field} label={query.label} name={query.field}>
-            {query.component}
-          </Form.Item>
+          <>{QueryComponent(query)}</>
         ))}
       </Form>
       <div className={styles['buttons']}>

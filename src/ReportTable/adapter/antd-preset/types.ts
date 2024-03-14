@@ -1,5 +1,6 @@
 import { TableColumnProps, TableProps } from 'antd';
 import { ReactNode } from 'react';
+import { LifeCycles } from '../../core/types';
 
 export type QueryItem = {
   defaultValue?: any | (() => any);
@@ -7,7 +8,8 @@ export type QueryItem = {
   label: React.ReactNode;
   props?: any;
   // todo 内置组件后续支持
-  component: any;
+  /** 表单控件，支持 antd 表单控件或满足 antd 自定义表单控件约定的控件 */
+  component: ((value: any, onChange: any) => JSX.Element) | ReactNode;
 };
 
 /** 查询区组件设置 */
@@ -57,7 +59,14 @@ export type ReportTableProps = {
   globalActions?: GlobalAction[];
   /** query 变化回调函数 */
   onQueryValuesChange?: (v: any) => void;
-} & TableProps;
+  /** 异步创建全局共享上下文 */
+  createContext?: () => Promise<Record<string, any>>;
+  /** 全局共享上下文 */
+  context?: Record<string, any>;
+  /** 操作全局共享上下文 */
+  setContext?: (newContext: Record<string, any>) => void;
+} & TableProps &
+  LifeCycles;
 /** 内部 Table 的 Props */
 export type InnerReportTableProps = ReportTableProps & {
   tableData: any[];
