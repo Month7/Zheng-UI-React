@@ -48,8 +48,10 @@ describe('service', () => {
   });
   test('getTableData 方法正常', async () => {
     const { getTableData } = serviceHook.result.current;
-    getTableData({
-      gender: 'boy',
+    act(() => {
+      getTableData({
+        gender: 'boy',
+      });
     });
     act(() => {
       expect(beforeRequest).toBeCalled();
