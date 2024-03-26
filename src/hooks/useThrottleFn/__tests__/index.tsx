@@ -55,9 +55,7 @@ describe('useThrottleFn', () => {
     const { run } = hook.result.current;
     act(() => {
       run(1);
-      jest.advanceTimersByTime(50);
       run(2);
-      jest.advanceTimersByTime(50);
       run(3);
     });
     await waitFor(() => {
