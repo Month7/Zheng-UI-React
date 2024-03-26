@@ -126,7 +126,26 @@ describe('useDebounceFn', () => {
       expect(mockFn).toHaveBeenCalledTimes(0);
     });
   });
-  test.skip('取消功能', () => {
-    // todo 补上
+  test('取消功能', async () => {
+    mockFn = jest.fn();
+    act(() => {
+      hook = renderHook(() => useDebounceFn(mockFn, 1000));
+    });
+    const { run, cancel } = hook.result.current;
+    act(() => {
+      run(1);
+      jest.advanceTimersByTime(50);
+      run(2);
+      jest.advanceTimersByTime(50);
+      run(3);
+      jest.advanceTimersByTime(50);
+      cancel();
+    });
+    act(() => {
+      jest.runAllTimers();
+    });
+    await waitFor(() => {
+      expect(mockFn).toHaveBeenCalledTimes(0);
+    });
   });
 });
