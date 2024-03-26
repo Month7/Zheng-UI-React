@@ -1,4 +1,9 @@
-import { act, renderHook, waitFor } from '@testing-library/react';
+import {
+  act,
+  renderHook,
+  RenderHookResult,
+  waitFor,
+} from '@testing-library/react';
 import { useRequest } from '..';
 
 const mockRequest = (req: number) =>
@@ -22,7 +27,7 @@ describe('useRequest', () => {
   it('useRequest 存在', () => {
     expect(useRequest).toBeDefined();
   });
-  let hook: any;
+  let hook: RenderHookResult<ReturnType<typeof useRequest>, any>;
   it('正常请求', async () => {
     act(() => {
       hook = renderHook(() => useRequest(mockRequest));
