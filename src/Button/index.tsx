@@ -1,6 +1,6 @@
 /* eslint-disable react/button-has-type */
 import classNames from 'classnames';
-import React, { useMemo, type FC } from 'react';
+import React, { memo, useMemo, type FC } from 'react';
 import './index.less';
 
 const prefixCls = 'z-btn';
@@ -19,7 +19,7 @@ interface IProps {
   style?: React.CSSProperties;
 }
 
-const Button: FC<IProps> = (props: IProps) => {
+const Button: FC<IProps> = memo((props: IProps) => {
   const {
     children,
     type = 'default',
@@ -48,6 +48,6 @@ const Button: FC<IProps> = (props: IProps) => {
       {children}
     </button>
   );
-};
+});
 
 export default Button;

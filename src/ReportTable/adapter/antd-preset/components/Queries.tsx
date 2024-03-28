@@ -1,16 +1,16 @@
 import { Button, Form } from 'antd';
 import { useForm } from 'antd/es/form/Form';
 import React, { memo, ReactNode, useCallback } from 'react';
-import { Manager, Queries, QueryItem } from '../types';
+import { useManagerContext } from '../../../core';
+import { Queries, QueryItem } from '../types';
 import styles from './index.module.less';
 
 /** 查询区组件 */
 export const QueriesComponent = memo<{
   queries: Queries;
-  manager: Manager;
 }>((props) => {
-  // todo 调整 manager 传入的方式，减少 re-render 次数
-  const { queries, manager } = props;
+  const manager = useManagerContext();
+  const { queries } = props;
   const [form] = useForm();
   const onSubmit = useCallback(() => {
     const formData = form.getFieldsValue();

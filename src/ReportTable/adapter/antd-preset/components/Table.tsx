@@ -40,9 +40,7 @@ export const TableComponent: React.FC<InnerReportTableProps> = memo((props) => {
   });
   return (
     <>
-      {queries?.length && (
-        <QueriesComponent queries={queries} manager={manager} />
-      )}
+      {queries?.length && <QueriesComponent queries={queries} />}
       {globalActionElement}
       <Table
         {...extraProps}
