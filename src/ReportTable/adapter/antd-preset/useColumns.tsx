@@ -18,9 +18,14 @@ export const useColumns = ({
   actionColumnProps?: ReportTableProps['actionColumnProps'];
 } & Pick<ReportTableProps, 'beforeActionCallBack' | 'context'>) => {
   const clickHandler = useCallback(
-    async (onClick: TableAction['onClick'], row: any, rowInfo: any) => {
-      beforeActionCallBack?.(row, rowInfo, context);
-      const needRefresh = await onClick(row, rowInfo);
+    async (
+      onClick: TableAction['onClick'],
+      recordText: any,
+      recordData: any,
+      rowProps: Record<string, any>,
+    ) => {
+      beforeActionCallBack?.(recordText, recordData, context, rowProps);
+      const needRefresh = await onClick(recordText, recordData, rowProps);
       if (needRefresh) {
         manager.refresh();
       }
@@ -28,9 +33,9 @@ export const useColumns = ({
     [manager, beforeActionCallBack, context],
   );
   const getActionName = useCallback(
-    (name: TableAction['name'], row: any, rowInfo: any) => {
+    (name: TableAction['name'], recordText: any, recordData: any) => {
       if (isFunction(name)) {
-        return name(row, rowInfo);
+        return name(recordText, recordData);
       }
       return name;
     },
@@ -45,16 +50,42 @@ export const useColumns = ({
             {
               title: 'Action',
               key: 'action',
-              render: (row, rowInfo) => {
+              render: (recordText, recordData) => {
                 const actionDoms = actions?.map((action) => {
-                  const nameX = getActionName(action.name, row, rowInfo);
+                  const nameX = getActionName(
+                    action.name,
+                    recordText,
+                    recordData,
+                  );
                   if (!nameX) {
                     return null;
+                  }
+                  const { onClick, component, rowProps = {} } = action;
+                  if (component) {
+                    const Component = component;
+                    return (
+                      <Component
+                        onClick={() =>
+                          clickHandler(
+                            onClick,
+                            recordText,
+                            recordData,
+                            rowProps,
+                          )
+                        }
+                        key={nameX}
+                        {...rowProps}
+                      >
+                        {nameX}
+                      </Component>
+                    );
                   }
                   return (
                     <Link
                       style={{ margin: '0 5px', whiteSpace: 'nowrap' }}
-                      onClick={() => clickHandler(action.onClick, row, rowInfo)}
+                      onClick={() =>
+                        clickHandler(onClick, recordText, recordData, rowProps)
+                      }
                       key={nameX}
                     >
                       {nameX}

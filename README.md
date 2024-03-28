@@ -3,37 +3,16 @@
 [![NPM version](https://img.shields.io/npm/v/zheng-ui-react.svg?style=flat)](https://npmjs.org/package/zheng-ui-react)
 [![NPM downloads](http://img.shields.io/npm/dm/zheng-ui-react.svg?style=flat)](https://npmjs.org/package/zheng-ui-react)
 
-A react library developed with dumi
+React 组件库及 React 自定义 hooks
 
-## Usage
+# 开发
 
-TODO
+pnpm install
+pnpm run dev
 
-## Options
+# 部署
 
-TODO
-
-## Development
-
-```bash
-# install dependencies
-$ pnpm install
-
-# develop library by docs demo
-$ pnpm run dev
-
-# build library source code
-$ pnpm run build
-
-# build library source code in watch mode
-$ pnpm run build:watch
-
-# build docs
-$ pnpm run docs:build
-
-# check your project for potential problems
-$ pnpm run doctor
-```
+todo
 
 ## LICENSE
 

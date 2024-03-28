@@ -26,6 +26,7 @@ export const TableComponent: React.FC<InnerReportTableProps> = memo((props) => {
     actions,
     manager,
     actionColumnProps,
+    ...extraProps,
   });
   const { paginationManager } = usePagination(manager);
   const onPaginationChange = useCallback(

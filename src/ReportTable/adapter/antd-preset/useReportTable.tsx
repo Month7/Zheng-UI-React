@@ -53,5 +53,5 @@ export const useReportTable = (
     globalActionElement,
     context,
   ]);
-  return [manager as Manager, ReportTable];
+  return [manager as Manager, ReportTable] as const;
 };

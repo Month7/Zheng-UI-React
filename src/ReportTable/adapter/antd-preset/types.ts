@@ -24,12 +24,26 @@ export type TableData = {
 /** 列表操作区配置 */
 export type TableAction = {
   /** 返回 null 不渲染 */
-  name: string | ((row: any, rowInfo: any) => string | null);
+  name: string | ((recordText: any, recordData: any) => string | null);
   /**
-   * @param row
+   * @param recordText 当前行的值
+   * @param recordData 当前行数据
+   * @param rowProps 当前 action 自定义 props
    * @returns boolean 是否刷新列表
    */
-  onClick: (row: any, rowInfo: any) => Promise<boolean | void>;
+  onClick: (
+    recordText: any,
+    recordData: any,
+    rowProps: Record<string, any>,
+  ) => Promise<boolean | void>;
+  /** 自定义 action 组件 */
+  component?: (props: {
+    onClick: () => Promise<boolean | void>;
+    children: ReactNode;
+    [key: string]: any;
+  }) => JSX.Element;
+  /** 自定义 action props */
+  rowProps?: Record<string, any>;
 };
 
 export interface GlobalAction {

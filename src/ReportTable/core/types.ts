@@ -9,9 +9,21 @@ export type LifeCycles = Partial<{
    * @returns boolean 是否阻止请求
    */
   beforeRequest: () => boolean | void;
+  /**
+   * @param recordText
+   * @param recordData
+   * @param context
+   * @param rowProps
+   * @returns 是否阻止 actionCallback
+   */
   beforeActionCallBack: (
-    row: any,
-    rowInfo: any,
+    /** 当前行的值 */
+    recordText: any,
+    /** 当前行的数据 */
+    recordData: any,
+    /** 全局上下文 */
     context: ReportContext,
-  ) => boolean;
+    /** 自定义 rowProps */
+    rowProps: Record<string, any>,
+  ) => boolean | void;
 }>;

@@ -35,6 +35,8 @@ Todo...
 
 ## 生命周期
 
-### onInit
-
-### beforeRequest
+| 生命周期方法         | 说明              | 备注 |
+| -------------------- | ----------------- | ---- |
+| onInit               | 组件初始化完成    |
+| beforeRequest        | 发起请求前        |
+| beforeActionCallBack | action 回调执行前 |

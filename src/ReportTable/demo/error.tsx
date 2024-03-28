@@ -112,28 +112,28 @@ const queries: Queries = [
 const actions: TableAction[] = [
   {
     name: '查看',
-    onClick: async (row, rowInfo) => {
+    onClick: async (recordText, recordData) => {
       console.log('onClick 回调', {
-        row,
-        rowInfo,
+        recordText,
+        recordData,
       });
     },
   },
   {
     name: () => '编辑',
-    onClick: async (row, rowInfo) => {
+    onClick: async (recordText, recordData) => {
       console.log('onClick 回调', {
-        row,
-        rowInfo,
+        recordText,
+        recordData,
       });
     },
   },
   {
     name: () => '操作记录',
-    onClick: async (row, rowInfo) => {
+    onClick: async (recordText, recordData) => {
       console.log('onClick 回调', {
-        row,
-        rowInfo,
+        recordText,
+        recordData,
       });
     },
   },
