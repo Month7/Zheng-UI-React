@@ -176,6 +176,9 @@ export default () => {
     beforeRequest: () => {
       console.log('beforeRequest');
     },
+    onQueryValuesChange: (newQuery) => {
+      console.log('onQueryValuesChange', newQuery);
+    },
     tabConfig: {
       field: 'gender',
       tabs: [

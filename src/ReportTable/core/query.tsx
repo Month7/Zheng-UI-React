@@ -9,6 +9,7 @@ export const useQuery = (
 ) => {
   const [queryData, setQueryInfo] = useState<QueryData>(defaultQuery);
   const queryDataRef = useRef<QueryData>(queryData);
+  /** 增量更新 queryData 不刷新组件 */
   const saveQuery = useCallback(
     (newQuery: QueryData) => {
       queryDataRef.current = {
@@ -19,7 +20,7 @@ export const useQuery = (
     },
     [onQueryValuesChange],
   );
-  /** 更新 queryData 刷新组件 */
+  /** 增量更新 queryData 刷新组件 */
   const setQuery = useCallback(
     (newQuery: QueryData) => {
       setQueryInfo((oldQuery: QueryData) => {
@@ -36,7 +37,8 @@ export const useQuery = (
   const resetQuery = useCallback(() => {
     queryDataRef.current = defaultQuery;
     setQueryInfo(defaultQuery);
-  }, [defaultQuery]);
+    onQueryValuesChange?.(queryDataRef.current);
+  }, [defaultQuery, onQueryValuesChange]);
   const queryInstance = useMemo(
     () => ({
       /** 更新 queryData 刷新组件 */
