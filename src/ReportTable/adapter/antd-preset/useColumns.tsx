@@ -24,13 +24,28 @@ export const useColumns = ({
       recordData: any,
       rowProps: Record<string, any>,
     ) => {
-      beforeActionCallBack?.(recordText, recordData, context, rowProps);
+      const prevent = beforeActionCallBack?.(
+        recordText,
+        recordData,
+        context,
+        rowProps,
+      );
+      manager.pluginManager.triggerPlugin(
+        'beforeActionCallBack',
+        recordText,
+        recordData,
+        context,
+        rowProps,
+      );
+      if (prevent) {
+        return;
+      }
       const needRefresh = await onClick(recordText, recordData, rowProps);
       if (needRefresh) {
         manager.refresh();
       }
     },
-    [manager, beforeActionCallBack, context],
+    [manager, context, beforeActionCallBack],
   );
   const getActionName = useCallback(
     (name: TableAction['name'], recordText: any, recordData: any) => {

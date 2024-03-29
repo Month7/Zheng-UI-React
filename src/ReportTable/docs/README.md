@@ -35,8 +35,13 @@ Todo...
 
 ## 生命周期
 
+`hookManager` 中维护了生命周期管理器，在组件 mounted 时注册各个生命周期对应的 handler，在组件相应的生命周期调用 `hookManager.trigger` 触发对应的回调。
+
+目前支持的生命周期：
+
 | 生命周期方法         | 说明              | 备注 |
 | -------------------- | ----------------- | ---- |
 | onInit               | 组件初始化完成    |
 | beforeRequest        | 发起请求前        |
 | beforeActionCallBack | action 回调执行前 |
+| onQueryValuesChange  | query 变化时      |

@@ -1,5 +1,6 @@
 import { TableColumnProps, TableProps } from 'antd';
 import { ReactNode } from 'react';
+import { HookManager } from 'zheng-ui-react/ReportTable/core/hookManager';
 import { LifeCycles } from '../../core/types';
 
 export type QueryItem = {
@@ -59,9 +60,22 @@ export interface GlobalAction {
   props?: Record<string, any>;
 }
 
-// 暴露给外部的
+// 暴露给外部的，注释一定要写好
 export type ReportTableProps = {
+  /** 查询区 */
   queries?: Queries;
+  /** 标签过滤区 */
+  tabConfig?: {
+    tabs: {
+      label: string;
+      value: any;
+    }[];
+    /** 对应 query 的 field */
+    field: string;
+    defaultValue?: string;
+    /** 是否响应式跟随查询区数据更新，默认 true */
+    responsive?: boolean;
+  };
   columns?: TableColumnProps<any>[];
   /** 获取数据方法 */
   getData: (p?: QueryData) => Promise<TableData>;
@@ -71,8 +85,6 @@ export type ReportTableProps = {
   actionColumnProps?: TableColumnProps<any>;
   /** 列表全局操作区 */
   globalActions?: GlobalAction[];
-  /** query 变化回调函数 */
-  onQueryValuesChange?: (v: any) => void;
   /** 异步创建全局共享上下文 */
   createContext?: () => Promise<Record<string, any>>;
   /** 全局共享上下文 */
@@ -96,6 +108,7 @@ export enum StatusEnum {
   Error = 'error',
 }
 
+// todo 这个改一下位置
 /** ReportTable 控制器 */
 export type Manager = {
   /** 设置 query 不触发组件更新 */
@@ -109,4 +122,9 @@ export type Manager = {
   getDefaultQuery: () => QueryData;
   /** 状态 */
   status: StatusEnum;
+  /**
+   * @private 只在内部调用
+   * @deprecated 只在内部调用
+   */
+  pluginManager: HookManager;
 };

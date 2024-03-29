@@ -1,4 +1,4 @@
-import { Input, InputNumber, Select } from 'antd';
+import { Input, InputNumber, message, Select } from 'antd';
 import React, { useCallback, useState } from 'react';
 import { Button, ComposeSelector, useReportTable } from 'zheng-ui-react';
 import { InputX } from '../../demo/InputX';
@@ -159,7 +159,6 @@ const actions: TableAction[] = [
         recordData,
       });
     },
-    // component: CustomAction,
     rowProps: {
       authCode: 'edit',
     },
@@ -207,9 +206,9 @@ export default () => {
   ) => {
     const { authCode } = rowProps;
     if (!hasAuth(currentAuthCode, authCode)) {
-      alert('无权限操作');
+      message.error('无权限操作');
+      return true;
     }
-    return true;
   };
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_, Table] = useReportTable({

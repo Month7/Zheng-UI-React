@@ -24,3 +24,4 @@
 | onInit               | 组件初始化完成    |
 | beforeRequest        | 发起请求前        |
 | beforeActionCallBack | action 回调执行前 |
+| onQueryValuesChange  | query 变化时      |

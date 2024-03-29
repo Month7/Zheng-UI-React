@@ -15,14 +15,17 @@ export const useReportTable = (
     actions,
     globalActions,
     onQueryValuesChange,
+    beforeActionCallBack,
     beforeRequest,
     context = {},
   } = props;
+  // todo 收敛 useCreateManager 入参
   const { manager, tableData, tableLoading, totalCount } = useCreateManager({
     getData,
     defaultQuery: getDefaultQuery(defaultQuery),
     onQueryValuesChange,
     beforeRequest,
+    beforeActionCallBack,
   });
   const [globalActionElement] = useGlobalActions(globalActions || [], {
     list: tableData,

@@ -1,3 +1,5 @@
+import { QueryData } from '../adapter/antd-preset/types';
+
 /** 组件全局共享上下文 */
 export type ReportContext = Record<string, any>;
 
@@ -26,4 +28,6 @@ export type LifeCycles = Partial<{
     /** 自定义 rowProps */
     rowProps: Record<string, any>,
   ) => boolean | void;
+  /** query 变化回调函数 */
+  onQueryValuesChange: (v: QueryData) => void;
 }>;

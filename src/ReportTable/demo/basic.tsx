@@ -141,7 +141,10 @@ const actions: TableAction[] = [
 
 const globalActions: GlobalAction[] = [
   {
-    component: (data) => <div>列表项数量 {data.totalCount}</div>,
+    component: (data) => {
+      console.log('globalActions re-render');
+      return <div>列表项数量 {data.totalCount}</div>;
+    },
     position: 'left',
   },
   {
@@ -172,6 +175,23 @@ export default () => {
     globalActions,
     beforeRequest: () => {
       console.log('beforeRequest');
+    },
+    tabConfig: {
+      field: 'gender',
+      tabs: [
+        {
+          label: '全部',
+          value: undefined,
+        },
+        {
+          label: '男',
+          value: 'boy',
+        },
+        {
+          label: '女',
+          value: 'girl',
+        },
+      ],
     },
     // defaultQuery: {
     //   name: 'Alice'

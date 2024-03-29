@@ -4,8 +4,7 @@ import { QueryData, ReportTableProps } from '../adapter/antd-preset/types';
 type createServiceOptions = {
   getData: ReportTableProps['getData'];
   defaultQuery: QueryData;
-  beforeRequest: ReportTableProps['beforeRequest'];
-};
+} & Pick<ReportTableProps, 'beforeRequest'>;
 
 /** 管理 tableData 的服务 */
 export const useService = (options: createServiceOptions) => {

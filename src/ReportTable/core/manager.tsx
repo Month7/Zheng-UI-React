@@ -1,19 +1,19 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Manager,
   QueryData,
   ReportTableProps,
   StatusEnum,
 } from '../adapter/antd-preset/types';
+import { useHookManager } from './hookManager';
 import { useQuery } from './query';
 import { useService } from './service';
+import { LifeCycles } from './types';
 
 type createManagerOptions = {
   getData: ReportTableProps['getData'];
   defaultQuery: QueryData;
-  onQueryValuesChange?: ReportTableProps['onQueryValuesChange'];
-  beforeRequest?: ReportTableProps['beforeRequest'];
-};
+} & LifeCycles;
 
 /** 创建 manager 实例 */
 export const useCreateManager = (options: createManagerOptions) => {
@@ -23,8 +23,12 @@ export const useCreateManager = (options: createManagerOptions) => {
     onQueryValuesChange,
     beforeRequest,
   } = options;
+  const [pluginManager] = useHookManager();
+  const onQueryValuesChangeImpl = (v: QueryData) => {
+    pluginManager.triggerPlugin('onQueryValuesChange', v);
+  };
   const [status, setStatus] = useState(StatusEnum.Initial);
-  const [queryInstance] = useQuery(defaultQuery, onQueryValuesChange);
+  const [queryInstance] = useQuery(defaultQuery, onQueryValuesChangeImpl);
   const getData = useCallback(
     async (query?: QueryData) => {
       try {
@@ -60,13 +64,38 @@ export const useCreateManager = (options: createManagerOptions) => {
         getTableData(newQuery);
       },
       reset: () => {
+        // todo reset 时，是否重置 page
         queryInstance.resetQuery();
         const newQuery = queryInstance.getQuery();
         getTableData(newQuery);
       },
       getDefaultQuery: () => defaultQuery,
+      data: {
+        list: tableData,
+        totalCount,
+      },
       status,
+      pluginManager,
     };
-  }, [queryInstance, getTableData, defaultQuery, status]);
+  }, [
+    queryInstance,
+    getTableData,
+    defaultQuery,
+    status,
+    tableData,
+    totalCount,
+    pluginManager,
+  ]);
+  // 注册额外的内部 hook
+  useEffect(() => {
+    pluginManager.registerPlugin('onQueryValuesChange', onQueryValuesChange);
+    return () => {
+      pluginManager.unRegisterPlugin(
+        'onQueryValuesChange',
+        onQueryValuesChange,
+      );
+    };
+  }, [onQueryValuesChange, pluginManager]);
+
   return { manager, tableData, tableLoading, totalCount };
 };

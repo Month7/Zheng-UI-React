@@ -4,14 +4,16 @@ import { ReportContext } from './types';
 
 export const ManagerContext = createContext<Manager>({
   setQuery: () => {},
-  getQuery: () => ({
-    list: [],
-    totalCount: 0,
-  }),
+  getQuery: () => ({}),
   refresh: () => {},
   reset: () => {},
   getDefaultQuery: () => ({}),
   status: StatusEnum.Initial,
+  pluginManager: {
+    registerPlugin: () => {},
+    unRegisterPlugin: () => {},
+    triggerPlugin: () => {},
+  },
 });
 
 export const useManagerContext = () => useContext(ManagerContext);

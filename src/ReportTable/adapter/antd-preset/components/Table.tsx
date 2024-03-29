@@ -6,6 +6,7 @@ import { useMounted } from 'zheng-ui-react/hooks/useMounted';
 import { DEFAULT_PAGE, useManagerContext, usePagination } from '../../../core';
 import { InnerReportTableProps } from '../types';
 import { useColumns } from '../useColumns';
+import { TabsComponent } from './Tabs';
 
 export const TableComponent: React.FC<InnerReportTableProps> = memo((props) => {
   const {
@@ -18,6 +19,7 @@ export const TableComponent: React.FC<InnerReportTableProps> = memo((props) => {
     actionColumnProps,
     globalActionElement,
     onInit,
+    tabConfig,
     ...extraProps
   } = props;
   const manager = useManagerContext();
@@ -41,6 +43,7 @@ export const TableComponent: React.FC<InnerReportTableProps> = memo((props) => {
   return (
     <>
       {queries?.length && <QueriesComponent queries={queries} />}
+      {tabConfig && <TabsComponent {...tabConfig} />}
       {globalActionElement}
       <Table
         {...extraProps}
