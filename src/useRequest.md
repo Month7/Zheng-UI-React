@@ -9,14 +9,14 @@
 
 ## 基础使用
 
-<code src="../hooks/useRequest/demo/basic.tsx"></code>
+<code src="./hooks/useRequest/demo/basic.tsx"></code>
 
 ## 自动请求
 
-<code src="../hooks/useRequest/demo/auto.tsx"></code>
+<code src="./hooks/useRequest/demo/auto.tsx"></code>
 
 ## 轮询
 
 通过 `pollingInterval` 设置大于 0 的轮询间隔开始轮询，通过 `cancel` 方法停止轮询，通过 `run` 方法重启轮询。
 
-<code src="../hooks/useRequest/demo/polling.tsx"></code>
+<code src="./hooks/useRequest/demo/polling.tsx"></code>

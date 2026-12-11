@@ -48,5 +48,5 @@ export const useQuery = (
     }),
     [setQuery, getQuery, saveQuery, resetQuery],
   );
-  return [queryInstance, queryData];
+  return [queryInstance, queryData] as const;
 };

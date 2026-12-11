@@ -2,6 +2,7 @@ import { Table, TablePaginationConfig } from 'antd';
 import React, { memo, useCallback } from 'react';
 import { QueriesComponent } from './Queries';
 // todo 配置路径别名
+import { useMounted } from 'zheng-ui-react/hooks/useMounted';
 import { DEFAULT_PAGE, useManagerContext, usePagination } from '../../../core';
 import { InnerReportTableProps } from '../types';
 import { useColumns } from '../useColumns';
@@ -16,6 +17,7 @@ export const TableComponent: React.FC<InnerReportTableProps> = memo((props) => {
     actions,
     actionColumnProps,
     globalActionElement,
+    onInit,
     ...extraProps
   } = props;
   const manager = useManagerContext();
@@ -32,6 +34,9 @@ export const TableComponent: React.FC<InnerReportTableProps> = memo((props) => {
     },
     [paginationManager],
   );
+  useMounted(() => {
+    onInit?.();
+  });
   return (
     <>
       {queries?.length && (

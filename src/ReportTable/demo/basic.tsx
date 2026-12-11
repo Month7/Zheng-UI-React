@@ -1,12 +1,30 @@
 import { Input, InputNumber, Select } from 'antd';
 import React, { useCallback, useState } from 'react';
-import { Button, useReportTable } from 'zheng-ui-react';
+import { Button, ComposeSelector, useReportTable } from 'zheng-ui-react';
+import { InputX } from '../../demo/InputX';
 import {
   GlobalAction,
   Queries,
   TableAction,
 } from '../adapter/antd-preset/types';
 import { getDataSource } from './util';
+
+const components = [
+  {
+    label: 'Input1',
+    type: 1,
+    component: (p: any) => {
+      return <InputX {...p} />;
+    },
+  },
+  {
+    label: 'Input2',
+    type: 2,
+    component: (p: any) => {
+      return <InputX {...p} />;
+    },
+  },
+];
 
 const columns = [
   {
@@ -82,6 +100,13 @@ const queries: Queries = [
     ),
     field: 'gender',
   },
+  {
+    label: '组合选择器',
+    component: (props) => {
+      return <ComposeSelector components={components} {...props} />;
+    },
+    field: 'compose',
+  },
 ];
 
 const actions: TableAction[] = [
@@ -145,6 +170,9 @@ export default () => {
     columns,
     actions,
     globalActions,
+    beforeRequest: () => {
+      console.log('beforeRequest');
+    },
     // defaultQuery: {
     //   name: 'Alice'
     // }

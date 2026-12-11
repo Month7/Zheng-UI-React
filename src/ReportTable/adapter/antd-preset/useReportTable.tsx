@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ManagerContext } from '../../core';
+import { ManagerContext, ReportTableContext } from '../../core';
 import { useCreateManager } from '../../core/manager';
 import { getDefaultQuery } from '../../core/utils/getDefaultQuery';
 import { TableComponent } from './components/Table';
@@ -15,11 +15,14 @@ export const useReportTable = (
     actions,
     globalActions,
     onQueryValuesChange,
+    beforeRequest,
+    context = {},
   } = props;
   const { manager, tableData, tableLoading, totalCount } = useCreateManager({
     getData,
     defaultQuery: getDefaultQuery(defaultQuery),
     onQueryValuesChange,
+    beforeRequest,
   });
   const [globalActionElement] = useGlobalActions(globalActions || [], {
     list: tableData,
@@ -27,16 +30,18 @@ export const useReportTable = (
   });
   const ReportTable = useMemo(() => {
     return (
-      <ManagerContext.Provider value={manager}>
-        <TableComponent
-          {...props}
-          totalCount={totalCount}
-          tableData={tableData}
-          tableLoading={tableLoading}
-          actions={actions}
-          globalActionElement={globalActionElement}
-        />
-      </ManagerContext.Provider>
+      <ReportTableContext.Provider value={context}>
+        <ManagerContext.Provider value={manager}>
+          <TableComponent
+            {...props}
+            totalCount={totalCount}
+            tableData={tableData}
+            tableLoading={tableLoading}
+            actions={actions}
+            globalActionElement={globalActionElement}
+          />
+        </ManagerContext.Provider>
+      </ReportTableContext.Provider>
     );
   }, [
     manager,
@@ -46,6 +51,7 @@ export const useReportTable = (
     totalCount,
     actions,
     globalActionElement,
+    context,
   ]);
   return [manager as Manager, ReportTable];
 };

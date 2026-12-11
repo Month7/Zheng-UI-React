@@ -1,6 +1,7 @@
 export { default as Button } from './Button';
 export { default as Carousel } from './Carousel';
-export { default as Countdown } from './Countdown';
+export { default as ComposeSelector } from './ComposeSelector';
+export { default as CountDown, default as Countdown } from './Countdown';
 export * from './Notification';
 export { default as Notification } from './Notification';
 export * from './ReportTable';

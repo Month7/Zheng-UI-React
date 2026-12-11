@@ -32,3 +32,9 @@ Todo...
 ```
 
 Todo...
+
+## 生命周期
+
+### onInit
+
+### beforeRequest
