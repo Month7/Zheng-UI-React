@@ -1,6 +1,4 @@
 import React from 'react';
-import { CountDown } from 'zheng-ui-react';
+import { Countdown } from 'zheng-ui-react';
 
-export default () => (
-  <CountDown />
-)
+export default () => <Countdown />;

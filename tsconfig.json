@@ -13,5 +13,5 @@
     },
     "outDir": "dist"
   },
-  "include": [".dumi/**/*", ".dumirc.ts", "src/**/*", "src/**/**/*"]
+  "include": [".dumirc.ts", "src/**/*", "src/**/**/*"]
 }

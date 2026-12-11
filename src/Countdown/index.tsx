@@ -1,24 +1,17 @@
 import dayjs from 'dayjs';
 import React, { useEffect, useRef, useState } from 'react';
-import { useLatest } from '../hooks/useLatest';
 
-export default () => {
-  const [leftTime, setLeftTime] = useState<number>(10);
-  const timer = useRef<NodeJS.Timeout>();
-  const time = useLatest(leftTime);
+const INITIAL_SECONDS = 10;
+
+const Countdown = () => {
+  const [leftTime, setLeftTime] = useState<number>(INITIAL_SECONDS);
+  const timer = useRef<ReturnType<typeof setInterval>>();
   useEffect(() => {
-    if (timer.current) {
-      clearInterval(timer.current);
-    }
     timer.current = setInterval(() => {
-      if (time.current <= 0) {
-        setLeftTime(10);
-      } else {
-        setLeftTime(time.current - 1);
-      }
+      setLeftTime((prev) => (prev <= 1 ? INITIAL_SECONDS : prev - 1));
     }, 1000);
     return () => {
-      if (timer) {
+      if (timer.current) {
         clearInterval(timer.current);
       }
     };
@@ -30,3 +23,7 @@ export default () => {
     </>
   );
 };
+
+Countdown.displayName = 'Countdown';
+
+export default Countdown;
