@@ -8,7 +8,7 @@ export const throttle = (
 ) => {
   const { leading, trailing = true } = options || {};
   let start = Date.now();
-  let timer: NodeJS.Timer | null = null;
+  let timer: ReturnType<typeof setTimeout> | null = null;
   function run(this: any, ...args: any[]) {
     const now = Date.now();
     if (now - start > delay) {

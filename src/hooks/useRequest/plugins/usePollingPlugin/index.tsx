@@ -3,7 +3,7 @@ import { PluginHook } from '../../types';
 
 export const usePollingPlugin: PluginHook = (fetchInstance, options) => {
   const { pollingInterval } = options || {};
-  const timer = useRef<NodeJS.Timer>();
+  const timer = useRef<ReturnType<typeof setTimeout>>();
   useEffect(() => {
     return () => {
       if (timer) {
