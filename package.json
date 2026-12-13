@@ -90,10 +90,10 @@
     "react": ">=16.9.0",
     "react-dom": ">=16.9.0"
   },
+  "engines": {
+    "node": ">=20"
+  },
   "publishConfig": {
     "access": "public"
-  },
-  "authors": [
-    "2587423053@qq.com"
-  ]
+  }
 }
