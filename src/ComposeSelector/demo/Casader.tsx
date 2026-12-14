@@ -42,18 +42,20 @@ const options: Option[] = [
   },
 ];
 
-const onChange = (value: string[]) => {
-  console.log(value);
-};
+interface Props {
+  value?: string[];
+  onChange?: (value: string[]) => void;
+}
 
-const App: React.FC = () => (
-  // @ts-ignore
+// 受控 Cascader：value / onChange 由 ComposeSelector 传入
+const CascaderX: React.FC<Props> = ({ value, onChange }) => (
   <Cascader
-    defaultValue={['zhejiang', 'hangzhou', 'xihu']}
+    value={value}
     options={options}
-    // @ts-ignore
-    onChange={onChange}
+    onChange={(v) => onChange?.(v as string[])}
+    placeholder="请选择"
+    style={{ width: 200 }}
   />
 );
 
-export default App;
+export default CascaderX;

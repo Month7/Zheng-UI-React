@@ -1,4 +1,4 @@
-import { Radio } from 'antd';
+import { Radio, Space, Typography } from 'antd';
 import React, { useState } from 'react';
 import { ComposeSelector } from 'zheng-ui-react';
 import { InputX } from 'zheng-ui-react/demo/InputX';
@@ -23,9 +23,7 @@ const components = [
   {
     label: 'Input',
     type: ComponentType.InputComponent,
-    component: (p: any) => {
-      return <InputX {...p} />;
-    },
+    component: (p: any) => <InputX {...p} />,
   },
   {
     label: 'Select',
@@ -33,41 +31,38 @@ const components = [
     component: (p: any) => <Selector {...p} />,
   },
   {
-    label: 'Select2',
+    label: 'Select 多选',
     type: ComponentType.SelectorComponent2,
     component: (p: any) => <Selector2 {...p} />,
   },
 ];
 
+// 受控用法：外部用 value 控制当前类型，切换类型时右侧的值会被重置
 export default () => {
   const [value, setValue] = useState<ComposeSelectorValue>({
     type: ComponentType.CascaderComponent,
     value: undefined,
   });
   return (
-    <>
-      <div style={{ marginBottom: '20px' }}>
-        <Radio.Group
-          onChange={(e) => setValue({ type: e.target.value })}
-          value={value?.type}
-        >
-          {components.map((_) => {
-            return (
-              <Radio key={_.type} value={_.type}>
-                {_.label}
-              </Radio>
-            );
-          })}
-        </Radio.Group>
-      </div>
+    <Space direction="vertical" size="middle">
+      <Radio.Group
+        value={value?.type}
+        onChange={(e) => setValue({ type: e.target.value })}
+      >
+        {components.map((_) => (
+          <Radio key={_.type} value={_.type}>
+            {_.label}
+          </Radio>
+        ))}
+      </Radio.Group>
       <ComposeSelector
         components={components}
         value={value}
-        onValueChange={(v) => {
-          setValue(v);
-          console.log('v', v);
-        }}
+        onValueChange={setValue}
       />
-    </>
+      <Typography.Text type="secondary">
+        当前值：{JSON.stringify(value)}
+      </Typography.Text>
+    </Space>
   );
 };

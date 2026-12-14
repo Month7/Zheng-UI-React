@@ -1,16 +1,19 @@
 import { Select } from 'antd';
 import React from 'react';
 
-const App: React.FC = (props: any) => (
+// 受控多选 Select：onChange 抛出的是数组
+const Selector2: React.FC<any> = (props: any) => (
   <Select
     {...props}
-    style={{ width: 120 }}
+    mode="multiple"
+    style={{ width: 220 }}
+    placeholder="请选择（多选）"
     options={[
       { value: 'jack', label: 'Jack' },
       { value: 'lucy', label: 'Lucy' },
-      { value: 'disabled', label: 'Disabled', disabled: true },
+      { value: 'yiminghe', label: 'Yiminghe' },
     ]}
   />
 );
 
-export default App;
+export default Selector2;
